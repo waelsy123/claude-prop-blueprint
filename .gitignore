@@ -1,0 +1,14 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Keep output directories but ignore generated content
+# Remove these lines when you want to track outputs in git
+# outputs/phase-*/!.gitkeep
