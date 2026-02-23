@@ -8,16 +8,29 @@ This project orchestrates specialized AI agents — each with distinct expertise
 
 ## How It Works
 
+### Multi-Agent Debate System
+
+This is not a single-pass generator. The system uses **real multi-agent debate** — separate agents are spawned, assigned work, and then challenge each other's outputs through iterative rounds until they converge (agree or exhaust their questions). Only then does the orchestrator declare a phase final and move on.
+
+**The core loop per phase:**
+```
+Orchestrator provides rich context → Agents produce deliverables →
+Agents challenge each other's work via direct messages →
+Agents revise based on feedback → Debate continues until convergence →
+Orchestrator declares phase final → Consolidates output → Next phase
+```
+
 ### Agents
 
-Each agent is defined in `.claude/agents/` and operates as an autonomous Claude Code agent with:
+Each agent is defined in `.claude/agents/` and operates as an autonomous Claude Code teammate with:
 
 - **A defined persona** grounding its reasoning in real-world expertise
 - **Critical thinking functions** that go beyond summarization into analysis, challenge, and synthesis
 - **Domain knowledge** spanning the areas relevant to its role
-- **Structured output expectations** so contributions integrate cleanly into the final blueprint
+- **A team participation protocol** for how to produce, challenge, revise, and signal convergence
+- **A unique challenge lens** (security asks "how would I break this?", domain expert asks "would this work in reality?", data analyst asks "how would we know?")
 
-Agents are not passive — they challenge assumptions, flag risks, identify gaps, and propose alternatives.
+Agents are not passive — they challenge assumptions, flag risks, identify gaps, and debate each other directly.
 
 ### Agents Roster
 
@@ -53,48 +66,41 @@ See `workflows/` for detailed phase definitions including which agents participa
 
 ## Usage
 
-### Running a Single Agent
+### Full Pipeline (Recommended)
 
+**Terminal 1** — Run the pipeline:
 ```bash
-# Use Claude Code with a specific agent
-claude --agent product-lead "Define the core problem statement and value proposition for [your concept]"
-
-claude --agent systems-architect "Design the technical architecture for the system described in outputs/phase-1-vision/"
-
-claude --agent security-specialist "Perform threat modeling on the architecture in outputs/phase-2-verification/"
-```
-
-### Running a Full Workflow Phase
-
-Each phase has a workflow file in `workflows/` that describes:
-- Which agents participate
-- What inputs they need (from prior phases)
-- What outputs they produce
-- Review and challenge steps
-
-```bash
-# Run the orchestrator for a specific phase
-claude --agent product-lead "Execute Phase 1 as described in workflows/phase-1-vision.md using the project context in docs/project-brief.md"
-```
-
-### Running the Full Pipeline
-
-For end-to-end blueprint generation:
-
-```bash
-# 1. Create your project brief
+# 1. Fill in your project brief
 #    Edit docs/project-brief.md with your concept
 
-# 2. Run phases sequentially, each building on prior outputs
-claude --agent product-lead "Execute Phase 1: read docs/project-brief.md and workflows/phase-1-vision.md, produce outputs into outputs/phase-1-vision/"
+# 2. Run the pipeline
+./run.sh
+```
 
-claude --agent systems-architect "Execute Phase 2: read outputs/phase-1-vision/ and workflows/phase-2-verification.md, produce outputs into outputs/phase-2-verification/"
+**Terminal 2** — Watch the debate in real time:
+```bash
+./watch.sh
+```
 
-claude --agent legal-advisor "Execute Phase 3: read all prior outputs and workflows/phase-3-legal.md, produce outputs into outputs/phase-3-legal/"
+The watcher shows a live stream of agent exchanges — who challenged what, how it was resolved, when phases complete. The stream is also saved to `outputs/debate-stream.md`.
 
-claude --agent growth-lead "Execute Phase 4: read all prior outputs and workflows/phase-4-growth.md, produce outputs into outputs/phase-4-growth/"
+The orchestrator (Product Lead) autonomously:
+1. Creates a team and task list
+2. Spawns the right agents for each phase
+3. Provides each agent with rich contextual briefs
+4. Facilitates production → challenge → revision rounds
+5. Only advances when agents converge (agree or exhaust questions)
+6. Writes debate logs capturing how ideas were stress-tested
+7. Consolidates the final blueprint
 
-claude --agent product-lead "Execute Phase 5: read ALL outputs and workflows/phase-5-final.md, consolidate into outputs/phase-5-final/"
+### Running a Single Agent
+
+You can also run individual agents for standalone tasks:
+
+```bash
+claude --agent product-lead "Define the core problem statement for [your concept]"
+claude --agent security-specialist "Perform threat modeling on this architecture: [description]"
+claude --agent legal-advisor "Analyze the regulatory landscape for [business model]"
 ```
 
 ## Project Structure
@@ -102,7 +108,8 @@ claude --agent product-lead "Execute Phase 5: read ALL outputs and workflows/pha
 ```
 claude-blueprint-pitch/
 ├── .claude/
-│   └── agents/              # Agent definitions (persona, skills, instructions)
+│   └── agents/              # Agent definitions (persona, skills, team protocol)
+│       ├── orchestrator.md  # Team orchestrator (extends Product Lead)
 │       ├── product-lead.md
 │       ├── systems-architect.md
 │       ├── security-specialist.md
@@ -112,7 +119,9 @@ claude-blueprint-pitch/
 │       ├── incentive-designer.md
 │       ├── ux-designer.md
 │       └── data-analyst.md
-├── workflows/               # Phase definitions and collaboration logic
+├── workflows/               # Phase definitions and orchestration logic
+│   ├── orchestrator-instructions.md  # Master orchestration protocol
+│   ├── agent-phase-map.md            # Which agents per phase + challenge pairings
 │   ├── phase-1-vision.md
 │   ├── phase-2-verification.md
 │   ├── phase-3-legal.md
@@ -120,6 +129,9 @@ claude-blueprint-pitch/
 │   └── phase-5-final.md
 ├── outputs/                  # Generated outputs organized by phase
 │   ├── phase-1-vision/
+│   │   ├── deliverables/    # Individual agent work products
+│   │   ├── debate-log.md    # Challenge trail and resolutions
+│   │   └── phase-1-output.md # Consolidated phase output
 │   ├── phase-2-verification/
 │   ├── phase-3-legal/
 │   ├── phase-4-growth/

@@ -1,398 +1,300 @@
-# Phase 2: Verification & Incentive Design — PropVerify
+# Phase 2 Output: Verification & Incentive Design — Consolidated
+
+**Status**: Final (all agents converged)
+**Deliverables**:
+- `deliverables/technical-architecture.md` (Systems Architect, v1.1)
+- `deliverables/incentive-design.md` (Incentive Designer, v2.0)
+- `deliverables/security-assessment.md` (Security Specialist, v1.0)
+- `deliverables/domain-validation.md` (Domain Expert, v1.0)
+- `deliverables/monitoring-specs.md` (Data Analyst, v1.0)
+- `debate-log.md` (challenge/revision record)
 
 ---
 
-## 1. Technical Architecture
+## 1. Architecture Overview
 
-### System Overview
+PropVerify is built as a **modular monolith** (ADR-001) with Next.js SSG frontend (<200KB core pages for emerging market users) and PostgreSQL backend with three-schema isolation.
 
-PropVerify is fundamentally a **data aggregation, verification, and scoring platform**. The architecture prioritizes simplicity at launch with clear extension points. This is not a trading platform — it does not execute trades, hold funds, or manage accounts.
+### Key Architecture Decisions
 
-```
-┌──────────────────────────────────────────────────────────────────┐
-│                        CLIENT LAYER                              │
-│  ┌──────────┐  ┌──────────────┐  ┌───────────────────────────┐  │
-│  │ Web App  │  │ Mobile (PWA) │  │ API (Partners/Affiliates) │  │
-│  │ (Next.js)│  │              │  │                           │  │
-│  └────┬─────┘  └──────┬───────┘  └────────────┬──────────────┘  │
-│       └───────────────┬┘                       │                 │
-└───────────────────────┼────────────────────────┘                 │
-                        ▼                                          │
-┌──────────────────────────────────────────────────────────────────┐
-│                      API GATEWAY (Cloudflare / Nginx)            │
-│                   Rate limiting, Auth, CDN                       │
-└───────────────────────────────┬──────────────────────────────────┘
-                                ▼
-┌──────────────────────────────────────────────────────────────────┐
-│                    APPLICATION LAYER                              │
-│  ┌───────────────┐  ┌─────────────┐  ┌────────────────────┐     │
-│  │ Firm Service  │  │ Review &    │  │ Scoring Engine     │     │
-│  │ (profiles,    │  │ Submission  │  │ (rating calc,      │     │
-│  │  rules, data) │  │ Service     │  │  trend analysis)   │     │
-│  └───────┬───────┘  └──────┬──────┘  └─────────┬──────────┘     │
-│  ┌───────────────┐  ┌─────────────┐  ┌────────────────────┐     │
-│  │ User Service  │  │ Verification│  │ Notification       │     │
-│  │ (auth, prefs, │  │ Pipeline    │  │ Service (alerts,   │     │
-│  │  reputation)  │  │ (evidence   │  │  digests, webhooks)│     │
-│  └───────┬───────┘  │  processing)│  └─────────┬──────────┘     │
-│          │          └──────┬──────┘            │                 │
-└──────────┼─────────────────┼──────────────────┼─────────────────┘
-           ▼                 ▼                  ▼
-┌──────────────────────────────────────────────────────────────────┐
-│                      DATA LAYER                                  │
-│  ┌────────────────┐  ┌──────────────┐  ┌─────────────────────┐  │
-│  │ PostgreSQL     │  │ Redis        │  │ Object Storage (S3) │  │
-│  │ (primary DB)   │  │ (cache,      │  │ (evidence files,    │  │
-│  │                │  │  sessions,   │  │  screenshots,       │  │
-│  │                │  │  rate limits)│  │  documents)         │  │
-│  └────────────────┘  └──────────────┘  └─────────────────────┘  │
-└──────────────────────────────────────────────────────────────────┘
-```
-
-### Architecture Decision Records
-
-#### ADR-001: Monolith-First Architecture
-
-- **Context**: PropVerify is an early-stage product with uncertain requirements. We need to ship fast, iterate quickly, and avoid operational complexity.
-- **Options Considered**:
-  1. Microservices from Day 1
-  2. Monolith with clear module boundaries (chosen)
-  3. Serverless functions (Lambda/Cloudflare Workers)
-- **Decision**: Monolith deployed as a single service, with logical module separation (Firm, Review, Scoring, User, Verification, Notification). Modules communicate through internal function calls, not network requests.
-- **Rationale**: Microservices add operational overhead (service discovery, distributed tracing, deployment coordination) that is not justified at our scale. A well-structured monolith can be decomposed later if specific modules need independent scaling.
-- **Consequences**: Simpler deployment and debugging. All modules share a database, which means schema changes affect everything. Scaling is vertical first (bigger instance) then horizontal (read replicas, caching).
-- **Reversibility**: Medium. Module boundaries are designed to allow future extraction into services, but it requires work.
-
-#### ADR-002: PostgreSQL as Primary Database
-
-- **Context**: We need to store structured data (firms, reviews, scores, users) with complex queries (aggregations, time-series scoring, full-text search).
-- **Options Considered**:
-  1. PostgreSQL (chosen)
-  2. MongoDB (document store)
-  3. Supabase (managed Postgres with auth/realtime)
-- **Decision**: PostgreSQL, hosted on a managed service (e.g., Supabase, Neon, or RDS). Supabase is a strong candidate because it bundles auth, realtime subscriptions, and storage.
-- **Rationale**: Relational data model fits naturally (firms have many reviews, reviews have evidence, users have reputations). PostgreSQL's JSON columns handle semi-structured data (rule sets, firm metadata). Full-text search covers search needs without Elasticsearch.
-- **Consequences**: Need to manage schema migrations. JSON queries are slower than native document stores for deeply nested data. Acceptable at our scale.
-- **Reversibility**: Easy to swap hosting providers. Hard to switch away from PostgreSQL entirely (would require data migration).
-
-#### ADR-003: Next.js Full-Stack Framework
-
-- **Context**: We need a web application with server-side rendering (for SEO — critical for a review site), API routes, and a modern frontend.
-- **Options Considered**:
-  1. Next.js (React) (chosen)
-  2. Remix
-  3. SvelteKit
-  4. Separate frontend (React SPA) + backend (Node/Python)
-- **Decision**: Next.js with App Router. Server components for SEO-critical pages (firm profiles, score pages). Client components for interactive features (submission forms, dashboards). API routes for the submission and scoring engines.
-- **Rationale**: SSR is critical for a review/rating site — Google indexing drives organic discovery. Next.js has the largest ecosystem, best hosting options (Vercel), and React's hiring pool is the deepest. A separate backend adds deployment complexity without clear benefit at this stage.
-- **Consequences**: Tied to React ecosystem. Vercel hosting is convenient but creates vendor dependency. Can self-host if needed.
-- **Reversibility**: Medium. React components are portable. Next.js-specific patterns (server components, API routes) would need rewriting.
-
-#### ADR-004: Evidence-Based Verification Pipeline
-
-- **Context**: The core value of PropVerify is that data is verified, not just self-reported. We need a verification system that is credible without being prohibitively expensive.
-- **Options Considered**:
-  1. Fully automated verification (OCR + pattern matching on screenshots)
-  2. Community-based verification (peer review, Wikipedia-style)
-  3. Hybrid: automated pre-processing + community verification + staff audit (chosen)
-  4. Manual staff verification only
-- **Decision**: Three-tier verification pipeline:
-  - **Tier 1 — Automated**: OCR extraction from screenshots, metadata analysis, duplicate detection, consistency checks
-  - **Tier 2 — Community**: Verified users with high reputation scores can validate/flag submissions
-  - **Tier 3 — Staff audit**: Random sampling + all disputed submissions reviewed by staff
-- **Rationale**: Pure automation is gameable (fake screenshots). Pure manual doesn't scale. Community verification adds a trust layer while staff audits maintain quality.
-- **Consequences**: Community verification requires a reputation system. Staff auditing creates operational cost that scales with submission volume. Must design for the gaming scenario where firms or competitors submit false data.
-- **Reversibility**: Easy to adjust tier ratios. Can increase automation as fraud detection improves.
-
-### Data Model (Core Entities)
-
-```
-┌─────────────┐     ┌──────────────┐     ┌──────────────────┐
-│    Firm      │────<│  FirmProfile │     │    FirmScore     │
-│ (id, name,  │     │ (rules, fees,│     │ (overall, payout,│
-│  website,   │     │  instruments,│     │  rule_clarity,   │
-│  status)    │     │  versions)   │     │  community,      │
-└──────┬──────┘     └──────────────┘     │  longevity,      │
-       │                                  │  calculated_at)  │
-       │                                  └──────────────────┘
-       │
-       │         ┌──────────────┐     ┌──────────────────┐
-       └────────<│   Review     │────<│   Evidence       │
-                 │ (user_id,   │     │ (type, file_url, │
-                 │  firm_id,   │     │  ocr_data,       │
-                 │  rating,    │     │  verification    │
-                 │  category,  │     │  _status,        │
-                 │  text,      │     │  verified_by)    │
-                 │  verified)  │     └──────────────────┘
-                 └──────┬──────┘
-                        │
-┌─────────────┐         │
-│    User     │─────────┘
-│ (id, email, │
-│  reputation,│     ┌──────────────────┐
-│  role,      │────<│ PayoutReport     │
-│  tier)      │     │ (firm_id,        │
-└─────────────┘     │  amount,         │
-                    │  currency,       │
-                    │  date_requested, │
-                    │  date_received,  │
-                    │  evidence_id,    │
-                    │  verified)       │
-                    └──────────────────┘
-```
-
-**Key relationships:**
-- A Firm has one Profile (versioned — rule changes are tracked)
-- A Firm has one computed Score (recalculated periodically)
-- Users submit Reviews with Evidence (screenshots, statements)
-- Users submit PayoutReports (verified payout claims)
-- Scores are computed from aggregated Reviews, PayoutReports, and metadata
-
-### Infrastructure Cost Estimate
-
-| Scale | Users | Monthly Cost | Key Drivers |
-|---|---|---|---|
-| Launch (Month 1-3) | 1K-5K | $100-$300/mo | Supabase free/pro tier, Vercel hobby/pro |
-| Early Growth (Month 4-12) | 5K-50K | $300-$1,500/mo | Database scaling, object storage, CDN |
-| Growth (Year 2) | 50K-200K | $1,500-$5,000/mo | Database compute, storage, staff tooling |
-| Scale (Year 3) | 200K-1M | $5,000-$15,000/mo | Read replicas, caching layer, ML pipeline |
-
-These costs are deliberately low because the architecture is simple. PropVerify is a CRUD application with a scoring engine — not a real-time trading platform.
-
----
-
-## 2. Scoring Engine Design
-
-### Firm Scoring Methodology
-
-PropVerify's core product is the **Firm Score** — a composite rating that is transparent, reproducible, and resistant to manipulation.
-
-#### Score Components
-
-| Component | Weight | Data Source | What It Measures |
-|---|---|---|---|
-| **Payout Reliability** | 30% | Verified payout reports | % of funded traders who report receiving payouts, average payout time |
-| **Rule Clarity** | 20% | Rule documentation analysis + community reports | Consistency of rules, frequency of retroactive changes, clarity of documentation |
-| **Longevity & Stability** | 15% | Historical data, domain age, operational continuity | How long the firm has operated, any interruptions or ownership changes |
-| **Community Sentiment** | 15% | Aggregated reviews, trend analysis | Net sentiment score, trend direction (improving or declining) |
-| **Transparency** | 10% | Self-reported data, cooperation with PropVerify | Does the firm share data? Respond to disputes? Participate in verification? |
-| **Value** | 10% | Fee analysis relative to payouts and rules | Challenge cost vs. payout potential, fee fairness relative to competitors |
-
-#### Score Calculation
-
-```
-FirmScore = Σ (component_score × weight)
-
-Each component scored 0-100 based on:
-- Statistical analysis of submitted data
-- Bayesian adjustment for sample size (firms with few reviews get pulled toward average)
-- Time decay (recent data weighted more than old data)
-- Outlier detection (extreme submissions flagged for review)
-```
-
-**Critical design choice**: Scores use Bayesian averaging to handle small sample sizes. A firm with 2 perfect reviews should NOT score higher than a firm with 200 good reviews. The prior pulls toward the industry average until sufficient data exists to deviate.
-
-#### Anti-Gaming Measures for Scoring
-
-| Attack | How It Works | Countermeasure |
+| ADR | Decision | Rationale |
 |---|---|---|
-| Astroturfing (fake positive reviews) | Firm creates accounts to submit fake positive data | Reputation weighting — new accounts with no history have low weight. Cluster detection for coordinated submissions. |
-| Smear campaigns (fake negative reviews) | Competitor submits fake negative data | Evidence requirements for negative claims. Pattern detection for coordinated attacks. Dispute process. |
-| Selective evidence submission | Firm encourages only happy traders to submit | Bayesian averaging pulls toward baseline. Score methodology is transparent — selection bias is a known limitation documented publicly. |
-| Review bombing | Coordinated campaign to tank a score | Rate limiting on submissions. Anomaly detection (sudden spike in negative reviews). Automatic flagging for staff review. |
+| ADR-001 | Modular monolith | Faster iteration at startup scale; clear module boundaries enable future decomposition |
+| ADR-002 | PostgreSQL primary | Relational data model, JSONB for semi-structured data, native row-level security for firewall |
+| ADR-003 | Trust firewall via DB schema isolation | Three schemas (public, trust, b2b) with separate PostgreSQL roles. Trust Score Service cannot read B2B data. B2B service cannot modify trust scores. Automated CI tests verify isolation. |
+| ADR-004 | LLM-assisted rule extraction | 60% automation with mandatory human review. 1 FTE content ops required from launch. |
+| ADR-005 | Next.js with SSG | Static generation for core pages ensures <200KB page weight and CDN-served performance for emerging markets |
+
+### System Components
+
+```
+Clients → CDN (Cloudflare) → Dual API Gateways (Public + B2B)
+  → 6 Application Services:
+    - Rule Engine Service (Day One)
+    - Verification Service (Day Two)
+    - Firm Profiles Service
+    - Trust Score Service (ISOLATED — read-only on public data, no B2B access)
+    - Monitoring Service
+    - B2B Analytics Service
+  → Data Layer:
+    - Primary DB (public schema): firms, rules, payouts, users, verifications
+    - Trust DB (trust schema): trust_scores, score_history, audit_log
+    - B2B DB (b2b schema): subscriptions, billing, enhanced_listings
+```
+
+### Infrastructure Costs
+
+| Scale | Monthly Cost | Notes |
+|---|---|---|
+| Launch (0-50K users) | $215-$380 | VMs/Vercel + Neon/RDS + Redis + R2 + monitoring |
+| Growth (50K-500K users) | $1,200-$2,800 | Scaled compute, dedicated DB, queue system |
+| Scale (500K-5M users) | $5,500-$11,000 | Multi-region, read replicas, dedicated search |
 
 ---
 
-## 3. Incentive System Design
+## 2. Trust Score Design
 
-### Actor Map
+### Per-Firm Phase Transition Model
 
-| Actor | Objectives | Actions Available | Information | Alignment with PropVerify |
+Trust scores adapt per firm based on available data. This resolved the initial discrepancy between Day One weights (based on public data) and Day Two weights (based on verified payouts).
+
+**Phase A — Day One** (<20 Tier 2+ payout reports):
+
+| Component | Weight | Source |
+|---|---|---|
+| Rule Clarity | 40% | LLM-extracted + human-reviewed rule analysis |
+| Community Rating | 30% | User-submitted reviews (verified identity) |
+| Firm Transparency | 20% | Whether firm publishes key data |
+| Firm Longevity | 10% | Operating history + regulatory status |
+
+**Phase B — Transition** (20-49 Tier 2+ reports): Linear blend from A → C. "Provisional" label displayed.
+
+**Phase C — Day Two** (50+ Tier 2+ reports):
+
+| Component | Weight | Source |
+|---|---|---|
+| Payout Reliability | 40% | Verified payout reports (rolling 90-day window) |
+| Rule Clarity | 25% | Same as Phase A |
+| Operational Stability | 20% | Firm age, platform diversity, payout trends, regulatory status |
+| Support & Communication | 15% | Community-reported ratings (rolling 90-day window) |
+
+### Computation Architecture
+
+- **Schedule**: Every 6 hours (Day One), every 1 hour (Day Two)
+- **Process**: Collect inputs → Compute component scores → Weighted average → Compare with previous → Manual review if Δ > 2.0 → Publish
+- **Velocity limit**: Maximum 1.0 point change per 7-day window (prevents burst manipulation)
+- **Audit**: Input hash (SHA-256) logged per computation. Published methodology. Algorithm versioning.
+
+### Statistical Confidence
+
+| Data Level | CI Width (95%) | Display |
+|---|---|---|
+| <5 reports | — | "No verified data" — no score |
+| 5-19 reports | — | Raw reports only, no computed score |
+| 20-49 reports | ~33 points | "Provisional" + wide CI |
+| 50-99 reports | ~21 points | Score + moderate CI |
+| 100+ reports | ~14 points | Score + narrow CI |
+| 200+ reports | ~9 points | "High Confidence" |
+
+**Key finding**: Most firms will NOT reach 50 reports in Year 1. The Day One rule comparison engine is essential for user retention while payout data accumulates.
+
+---
+
+## 3. Verification Pipeline
+
+### Evidence Tiers
+
+| Tier | Type | Weight | Feasibility | Coverage |
 |---|---|---|---|---|
-| **Trader (free)** | Find reliable firm, avoid scams | Read scores, read reviews | Public scores and basic data | High — more data = better decisions |
-| **Trader (paid)** | Deep intelligence, alerts, comparisons | All free actions + premium features | Full data, alerts, historical trends | High — paying for value |
-| **Trader (contributor)** | Help community + earn reputation | Submit reviews, evidence, payout reports | Own trading data | Medium — depends on effort/reward balance |
-| **Prop Firm (good)** | Attract traders, differentiate from scams | Claim profile, submit data, respond to reviews, buy verified badge | Own operational data | High — transparency benefits good firms |
-| **Prop Firm (bad)** | Suppress negative data, inflate scores | Fake reviews, legal threats, astroturfing | Internal knowledge of own practices | Adversarial — must be defended against |
-| **Affiliate/Creator** | Generate referral income | Link to PropVerify data, embed scores | Public PropVerify data | Medium — aligned if referral program works |
+| Tier 1 | Self-Reported (text only) | 0.2x | Very high | All firms |
+| Tier 2 | Screenshot-Verified | 0.5x | High (degrading — AI fakes within 12-18 months) | All firms |
+| Tier 3 | Document-Verified (bank statement) | 1.0x | High but higher friction | All firms |
+| Tier 4 | API/Crypto-Verified | 2.0x | Partial — see coverage below | ~65-80% of firms by platform |
 
-### Core Incentive Mechanisms
+### API Verification Coverage (Domain Expert validated)
 
-#### Mechanism 1: Reputation Points
+| Platform | Coverage | PropVerify Integration |
+|---|---|---|
+| cTrader | ~25-30% of firms | **High** — full OAuth API, prioritize |
+| MetaTrader via MetaApi | ~40-50% of firms | **Medium** — third-party dependency risk |
+| Blockchain TX | ~15-20% of payouts | **High** — immutable, fraud-resistant, prioritize |
+| DXtrade / Match-Trader | ~20-25% of firms | **Low** — no external API |
 
-- **Desired Behavior**: Traders submit accurate, evidence-backed reviews and payout reports
-- **How It Works**:
-  - Submit a review: +5 base points
-  - Attach evidence (screenshot, statement): +10 points
-  - Evidence passes verification: +20 points
-  - Review upvoted by other verified users: +2 per upvote
-  - Evidence flagged as fraudulent: -50 points + account review
-- **Why It's Optimal for Contributors**: Reputation unlocks platform privileges (Tier 2 verification powers, premium features, early access). Points are non-transferable and non-monetary — they represent trust, not currency.
-- **Gaming Vectors**:
-  - Farming points with low-effort reviews → Mitigated by evidence requirements for meaningful points
-  - Colluding to upvote each other → Mitigated by cluster detection and upvote weighting by voter reputation
-  - Creating multiple accounts → Mitigated by email/phone verification + behavioral fingerprinting
-- **Edge Cases**: A trader who submits genuinely accurate but negative data about a firm should not be penalized if the firm disputes it. Dispute resolution process must protect honest contributors.
+**Net reality**: API-verified data will represent a minority of submissions for at least 12 months. Only 15-25% of eligible traders will connect their accounts. Screenshots remain primary evidence for 2-3 years.
 
-#### Mechanism 2: Firm Verification Badge
+### Verification Pipeline Flow
 
-- **Desired Behavior**: Prop firms cooperate with PropVerify, share data, respond to disputes
-- **How It Works**:
-  - Firm claims and verifies their profile (domain verification, basic KYB)
-  - Firm provides operational data (payout statistics, rule documentation)
-  - PropVerify conducts baseline verification
-  - Firm receives "PropVerify Verified" badge — displayed on their profile and embeddable on their website
-  - Badge tiers: Basic (claimed profile), Verified (data shared), Premium (audited)
-- **Why It's Optimal for Firms**: The badge is a trust signal that reduces CAC. Traders searching PropVerify see the badge and have higher confidence. Firms without the badge look suspicious by comparison.
-- **Gaming Vectors**:
-  - Firm provides selective data (only good months) → Ongoing monitoring + community data serves as check
-  - Firm gets badge then degrades service → Badge renewal is periodic (quarterly), based on continued metrics
-- **Revenue**: Badge subscriptions at $300-$2,000/month depending on tier
-
-#### Mechanism 3: Transparent Affiliate Program
-
-- **Desired Behavior**: Content creators drive traffic to PropVerify and recommend verified firms
-- **How It Works**:
-  - Affiliates earn commission on Premium subscriber sign-ups referred to PropVerify (NOT on prop firm challenge purchases)
-  - This aligns incentives: affiliates benefit from PropVerify's subscriber base, not from pushing specific firms
-  - If PropVerify also runs firm referral links, they are clearly labeled and affiliate income is disclosed on the firm's profile page
-- **Why It's Different**: Traditional prop firm affiliates earn from challenge sales → incentive to recommend any firm. PropVerify affiliates earn from PropVerify subscriptions → incentive to promote the platform's value, not specific firms.
-- **Gaming Vectors**:
-  - Self-referrals → Standard affiliate fraud detection (IP matching, device fingerprinting)
-  - Content that misrepresents PropVerify → Brand guidelines + monitoring
-
-### Behavioral Design Elements
-
-| Behavior Target | Psychological Lever | Mechanism | Ethical Assessment |
-|---|---|---|---|
-| First review submission | Endowed progress (show progress bar at 20% for having an account) | "Your profile is 20% complete — submit your first review to unlock comparison tools" | Transparent — user sees what's locked and why |
-| Regular contributions | Variable reward schedule | Monthly "Top Contributors" recognition + random premium feature unlocks for quality submissions | Low manipulation risk — rewards quality, not quantity |
-| Firm profile claiming | Loss aversion | "23 traders have reviewed your firm. Claim your profile to respond." Email to firm operators. | Standard practice (Yelp, Glassdoor, G2 all do this) |
-| Premium conversion | Social proof + trial | "8,500 traders used PropVerify data before their last challenge purchase. Try Premium free for 7 days." | Transparent — real data, standard trial |
+```
+Submission → Automated Checks (metadata, EXIF, pixel analysis, duplicate detection)
+  → fraud_score < 0.3: Auto-approve (target: 60-80% of submissions)
+  → fraud_score 0.3-0.7: Manual review queue (<48h SLA)
+  → fraud_score > 0.7: Reject with explanation
+  → Cross-reference against firm's aggregate data
+  → Write verified record → Trigger async trust score recomputation
+```
 
 ---
 
-## 4. Security & Fraud Assessment
+## 4. Incentive System
 
-### Threat Model Summary
+### Core Mechanisms
 
-#### Top Threats (Ranked by Risk Score)
+1. **Verified Contributor Status**: Traders who submit 1+ Tier 2+ report earn a badge displayed on all reviews. Status incentive (credibility, not monetary). Designed for Kofi (altruistic warning) and Marcus (verified track record + monitoring dashboard).
 
-| # | Threat | Category | Likelihood | Impact | Risk Score | Mitigation |
-|---|---|---|---|---|---|---|
-| 1 | Prop firm submits fake positive reviews at scale | Data Integrity | 5 | 5 | 25 | Reputation system, cluster detection, evidence verification, staff audit sampling |
-| 2 | Competitor launches smear campaign with fake negative reviews | Data Integrity | 4 | 5 | 20 | Evidence requirements, anomaly detection, dispute resolution, rate limiting |
-| 3 | Firm sends legal threat / SLAPP suit over negative rating | Legal/Operational | 4 | 4 | 16 | Legal protections (Section 230, fair comment), legal defense fund, transparent methodology |
-| 4 | Account takeover of high-reputation users | Identity | 3 | 4 | 12 | MFA, session management, anomalous behavior detection |
-| 5 | Data scraping by competitors | Information Disclosure | 4 | 3 | 12 | Rate limiting, bot detection, terms of service, technical anti-scraping measures |
-| 6 | Firm bribes or coerces traders to submit positive reviews | Data Integrity | 3 | 4 | 12 | Statistical analysis (detect correlated submission patterns), anonymous submission option |
-| 7 | Screenshot/evidence fabrication (Photoshop/AI-generated) | Data Integrity | 4 | 3 | 12 | OCR consistency checks, metadata analysis, multi-evidence correlation, community verification |
-| 8 | DDoS attack to take platform offline during controversy | Availability | 3 | 3 | 9 | Cloudflare, CDN, static fallback pages |
-| 9 | Insider threat (PropVerify employee manipulates scores) | Integrity | 2 | 5 | 10 | Audit logs, score calculation is deterministic from data, code review |
-| 10 | PII exposure from evidence submissions (trader identity leaked) | Privacy | 3 | 4 | 12 | Auto-redaction of PII in screenshots (OCR-based), clear submission guidelines, privacy-first defaults |
+2. **Cross-Referencing Pipeline**: No submission taken at face value. Every data point cross-referenced against aggregate. Trimmed mean (exclude top/bottom 10%). Anomaly detection: 7-day volume > 3x rolling 90-day average → hold queue.
 
-### Key Fraud Scenarios
+3. **Monitoring Value Loop**: Ongoing intelligence for Marcus persona. API auto-submission → richer aggregate data → better monitoring → more API connections. Self-reinforcing for the revenue segment.
 
-#### Scenario: Coordinated Astroturfing
+4. **Graduated Access Model**: Free tier sees basic firm profiles + Day One rule comparison. Verified Contributors unlock premium data (detailed payout breakdowns, early warning signals). Paid subscribers ($9.99-$24.99/mo) unlock full monitoring + alerts.
 
-- **Description**: A prop firm hires freelancers or uses employees to create 50-100 PropVerify accounts and submit positive reviews with fabricated evidence
-- **Detection Signals**: Account creation timing clusters, similar writing patterns (NLP analysis), evidence metadata consistency, IP/device overlap, new accounts with immediate high-quality evidence (suspicious)
-- **Prevention**: Progressive reputation weighting (new accounts contribute minimal score impact for first 60 days), email verification, phone verification for evidence submission, minimum account age for reviews to count toward scores
-- **Residual Risk**: Sophisticated long-game astroturfing (accounts aged over months) is hard to detect. Mitigated by community verification layer and statistical outlier detection.
+### Cold Start Bootstrap
 
-#### Scenario: Legal Intimidation
+| Channel | Budget | Expected Reports | Cost/Report |
+|---|---|---|---|
+| Community outreach (Discord/Reddit/Telegram) | $8-12K | 200-300 | $30-60 |
+| Influencer partnerships (micro-influencers) | $3-5K | 100-150 | $25-50 |
+| Landing page + paid social | $5-10K | 80-150 | $50-125 |
+| Crypto payout-specific outreach | $2-3K | 50-100 | $25-40 |
+| **Total** | **$18-30K** | **430-700** | **$35-70** |
 
-- **Description**: A firm with a poor score sends a cease-and-desist or files a defamation lawsuit to force removal of negative data
-- **Detection Signals**: Legal communication from firm
-- **Prevention**: All scores are computed from user-submitted data using a published methodology. PropVerify does not author opinions — it aggregates and presents community data. This is protected under Section 230 (US) and equivalent frameworks. Transparent methodology publication demonstrates absence of malice.
-- **Response**: Pre-drafted legal response template. Legal defense budget in operating costs. Public transparency about legal threats (with appropriate limitations) — firms that sue rating platforms generate negative PR.
-- **Residual Risk**: Lawsuit in a jurisdiction with weak platform protections (UK defamation law is plaintiff-friendly). Mitigated by corporate structure (discussed in Phase 3).
+**Critical**: Must enforce per-firm distribution — at least 20 reports for each of top 20 firms, not just 600 total.
 
-#### Scenario: Evidence Fabrication
+### What Tokens Were Rejected
 
-- **Description**: Users submit Photoshopped screenshots or AI-generated trading statements to inflate or deflate a firm's score
-- **Detection Signals**: EXIF metadata inconsistencies, OCR extraction anomalies, screenshot resolution/format inconsistencies with the platform they claim to be from, cross-referencing with known platform UI versions
-- **Prevention**: Multi-evidence correlation (require multiple evidence types for high-weight submissions), metadata analysis pipeline, community verification by experienced users, periodic random staff audits
-- **Residual Risk**: High-quality fabrication is increasingly easy with AI tools. Long-term solution: direct API integration with trading platforms for automated verification (eliminate screenshot reliance).
+Incentive Designer explicitly rejected token-based incentives. Rationale:
+- Reduces attack surface (no token manipulation, no wash trading)
+- Avoids securities regulation risk (Phase 3 confirms this was the right call)
+- Simpler system = easier to audit, harder to game
+- Status incentives (Verified Contributor) are more durable than monetary incentives
+
+---
+
+## 5. Security Assessment
+
+### Top Threats
+
+| Rank | Threat | Likelihood × Impact | Mitigation |
+|---|---|---|---|
+| 1 | Fabricated payout screenshots | 25 | Automated metadata/pixel analysis + manual review + tiered confidence |
+| 2 | Sybil factory (coordinated fake accounts) | 25 | IP/device clustering + behavioral analysis + source diversity requirements |
+| 3 | Deepfake evidence | 20 | Confidence tiering (screenshots at 0.5x); API verification as strategic goal |
+| 4 | Identity fraud | 16 | Progressive verification (4 tiers); emerging market mitigations |
+| 5 | Trust score gaming by firms | High | Published methodology + randomized audits + velocity limits |
+| 6 | Legal retaliation from hostile firms | High | Factual content, press-freedom jurisdiction, legal defense fund |
+| 7 | Insider threat (B2B corrupting scores) | High | Schema isolation + automated correlation monitoring + annual audit |
+
+### B2B Firewall Audit
+
+Seven breach vectors identified and mitigated:
+
+| Vector | Severity | Mitigation |
+|---|---|---|
+| Verification-as-proxy | **CRITICAL** | **RESOLVED**: Free self-service verification path for all firms |
+| Organizational pressure | High | Written policy + automated correlation monitoring |
+| Gradual erosion | High | Annual external audit + monthly correlation test |
+| Feature flag correlation | High | Trust Score Service has no access to feature flags |
+| Shared database | High | Schema isolation at launch; physical separation at $50K/mo B2B |
+| Implicit signals | Medium | Normalize engagement metrics against profile completeness |
+| Shared firm ID namespace | Medium | Audit cross-context queries; accept risk with access controls |
 
 ### Security Roadmap
 
-| Phase | Controls | Why Now |
+| Phase | Budget | Controls |
 |---|---|---|
-| **Launch** | Email verification, rate limiting, HTTPS everywhere, input sanitization, basic bot detection, EXIF analysis for evidence | Table stakes — must be present at launch |
-| **Month 3-6** | MFA option, reputation system live, anomaly detection on submissions, automated PII redaction | First meaningful data integrity controls |
-| **Month 6-12** | NLP-based review analysis (detect coordinated writing), advanced cluster detection, staff audit workflow, dispute resolution system | Scaling data integrity as volume grows |
-| **Year 2+** | Direct platform API integrations (eliminate screenshot reliance), ML-based fraud scoring, behavioral analytics | Technical moat — reduces reliance on screenshots |
+| Pre-Launch | $200-800/mo | Cloudflare WAF/DDoS, rate limiting, OWASP basics, basic evidence checks |
+| Day One | $500-1,500/mo | Email verification, image metadata analysis, anomaly detection v1 |
+| Day Two | $2,000-5,000/mo | Progressive identity verification, API evidence pipeline, fraud ML model |
+| Scale | $8,000-15,000/mo + FTE | Dedicated security hire, advanced fraud detection, external audit |
 
 ---
 
-## 5. Monitoring & Metrics (Data Analyst)
+## 6. Rule Engine Design
 
-### Verification System Health
+### Feasibility (Domain Expert validated)
 
-| Metric | Definition | Target | Alert Threshold |
+| Rule Tier | Examples | LLM Accuracy | % of Rules |
 |---|---|---|---|
-| Evidence verification rate | % of submitted evidence that passes automated checks | >70% | <50% (may indicate tool issues or fraud spike) |
-| Time to verification | Median time from submission to verification status | <24 hours (auto), <72 hours (community) | >48 hours auto, >7 days community |
-| False positive rate | % of flagged-as-fraudulent submissions that are later confirmed legitimate | <10% | >20% |
-| Dispute resolution time | Median time from dispute filed to resolution | <7 days | >14 days |
-| Score stability | Standard deviation of firm scores over 30-day rolling window | Low volatility for established firms | Sudden >10 point swing in either direction |
+| Tier A: Standardized | Max drawdown %, profit split, fee | 85-90% | ~60% |
+| Tier B: Semi-Standard | Trailing drawdown variants, news restrictions | 50-65% | ~25% |
+| Tier C: Idiosyncratic | Expert review clauses, lot scaling, EA policies | 30-40% | ~15% |
 
-### Incentive System Health
+**Overall**: ~60% of rule normalization can be automated. 40% requires human editorial judgment. Need **1 FTE content operations from launch** (not fractional).
 
-| Metric | Definition | Target | Alert Threshold |
-|---|---|---|---|
-| Submission rate | New reviews + payout reports per day | Growing MoM | Declining for 2+ consecutive weeks |
-| Evidence attachment rate | % of reviews that include evidence | >50% | <30% |
-| Contributor concentration | % of submissions from top 10% of users | <40% | >60% (over-reliance on few contributors) |
-| Reputation gaming detection | Flagged suspicious reputation activity per week | Declining | Increasing for 2+ consecutive weeks |
-| Firm badge retention | % of verified firms that renew quarterly | >80% | <60% |
+**Highest-value feature**: Trailing drawdown variant detection. At least 4 distinct implementations exist across firms, and most firms don't clearly specify which variant they use. This is the #1 confusion point for traders and PropVerify's most immediate differentiation.
 
-### Data Collection Requirements
-
-| Data Point | Collection Method | Storage | Privacy Impact |
-|---|---|---|---|
-| Reviews (text + ratings) | User form submission | PostgreSQL | Low (public data) |
-| Evidence (screenshots, PDFs) | File upload | S3 with auto-PII-redaction | High — must redact PII before storage |
-| Payout reports (amount, timing) | Structured form | PostgreSQL | Medium — financial data, anonymized in aggregation |
-| User behavior (page views, searches) | Analytics events | Analytics service (Plausible/PostHog) | Medium — requires privacy-compliant tracking |
-| Firm profile data (rules, fees) | Staff data entry + web scraping + firm submission | PostgreSQL (versioned) | Low (public data) |
+**Change detection**: Daily web scraping with LLM diff-based review. Stealth changes (rules changed without announcement) are the highest-value detection — "killer app" for the rule engine.
 
 ---
 
-## 6. Domain Validation (Domain Expert)
+## 7. Monitoring Framework
 
-### Design Validation Against Industry Reality
+### Five Internal Dashboards
 
-| Design Decision | Domain Assessment |
-|---|---|
-| Screenshot-based evidence at launch | **Realistic.** This is how traders already share payout proofs on Discord/Twitter. They're used to it. OCR + community verification is a reasonable starting point. Long-term, platform API integration is the goal, but screenshots get you to market. |
-| Bayesian scoring with sample size adjustment | **Smart.** This prevents the common complaint about review platforms — a firm with 2 five-star reviews shouldn't outrank a firm with 200 four-star reviews. Traders will understand and appreciate this if the methodology is published. |
-| Firm verification badges | **High demand.** Legitimate firms are desperate for differentiation. FTMO publishes payout statistics specifically because it builds trust. A third-party badge is more credible than self-published data. |
-| Reputation-based contribution system | **Needs careful calibration.** Traders are skeptical of gamification. If the reputation system feels like engagement farming (LinkedIn-style), it will lose credibility. Points should be invisible — reputation should manifest as privileges (verification powers, badge next to name), not as a visible score to maximize. |
-| Transparent affiliate model (affiliate earns from PropVerify subscriptions, not firm referrals) | **Genuinely differentiated.** No one in the space does this. The standard affiliate model is corrupt, and the community knows it. This will be a trust signal if communicated clearly. |
+1. **Verification Operations**: Queue depth, submission volume, auto-approval rate, processing latency, FPR/FNR tracking
+2. **Trust Score Health**: Score distribution, stability heatmap, component contribution, data confidence, phase distribution
+3. **Gaming & Integrity**: Anomaly scores per firm, alert cascade activity, Sybil indicators, B2B correlation gauge
+4. **Cold Start & Growth**: Progress to 600 counter, reports by channel, firm coverage map, cost per report
+5. **Incentive System Health**: Contributor conversion funnel, submission rate by persona, VC retention curve, evidence tier migration
 
-### Industry-Specific Technical Requirements
+### Anomaly Detection
 
-1. **MetaTrader screenshot recognition**: MT4/MT5 have distinctive UI elements. OCR should recognize these platform-specific layouts for automated extraction of account number, balance, profit, dates.
-2. **cTrader statement format**: cTrader generates PDF statements with a consistent format. Parser should handle these.
-3. **Firm rule versioning**: Rules change frequently. PropVerify must snapshot firm rules at regular intervals and diff them. "This firm changed their consistency rule on [date]" is extremely valuable information.
-4. **Multi-currency handling**: Prop firms operate in USD, EUR, GBP. Payout data must normalize to a common currency for comparison.
+Criteria defined for all 7 gaming vectors:
+- Astroturfing: Account age clustering + timing clustering + metadata similarity + single-firm concentration + behavioral homogeneity
+- Sybil: IP/device reuse + negative burst + evidence-free claims + creation timing
+- Algorithm gaming: Systematic probing + post-update spikes + score-optimized submissions
+- Brigading: Referrer concentration + social mention spike + velocity post-campaign
+- Insider: Manual overrides + code changes + cross-schema queries + access correlation
+- Fake firms: Rapid score growth + limited external footprint + contributor overlap
+- Affiliate sabotage: System-wide noise + quality degradation + coordinated negative sentiment
+
+**Alerting cascade**: 4 levels (LOW → informational; MEDIUM → 24h investigation; HIGH → 4h intervention with score holds; CRITICAL → system freeze + CEO alert).
+
+### Key Monitoring Finding
+
+B2B payment correlation is the **single most important integrity metric**. Monthly statistical test: Pearson correlation between `is_b2b_customer` and `30-day score change`. Alert threshold: correlation > 0.15 or p-value < 0.10. Published in quarterly transparency reports.
 
 ---
 
-## 7. Technical Risks & Open Questions
+## 8. Decisions Made in Phase 2
 
-| Risk | Severity | Mitigation |
-|---|---|---|
-| Screenshot verification is too unreliable at scale | High | Plan migration path to platform API integrations; design evidence model to support multiple evidence types |
-| Firms refuse to engage (no badge revenue) | Medium | PropVerify works without firm cooperation — community data is the foundation. Badges are upside, not dependency. |
-| Data quality is too low to produce meaningful scores | High | Launch with curated seed data + strict verification. Better to have 20 high-quality firm profiles than 200 empty ones. |
-| OCR accuracy insufficient for automated checks | Medium | Use proven OCR services (Google Vision, AWS Textract). Build validation rules for known platform UI formats. Accept that automation is a filter, not a verdict — community + staff handle edge cases. |
-| Scoring methodology is contested by the community | Medium | Publish methodology before launch. Accept community feedback. Iterate publicly. Transparency is the defense. |
+1. **Per-firm phase transition** for trust score weights (Day One vs. Day Two weights adapt per firm based on data)
+2. **Free self-service verification** for all firms (paid verification is convenience, not gating)
+3. **Schema-based DB isolation** at launch with upgrade path to physical separation
+4. **No tokens** — simple reputation system (Verified Contributor badges)
+5. **Three-tier evidence weighting** (0.2x, 0.5x/1.0x, 2.0x) with API/crypto as strategic goal
+6. **1 FTE content operations** required from launch for rule normalization
+7. **Blockchain TX verification** prioritized alongside cTrader API as high-quality channels
+8. **Per-firm cold start targets** (20 reports per top 20 firms, not just 600 total)
+9. **Confidence intervals displayed** alongside all trust scores
+10. **`monitoring_reader` cross-schema role** as the sole firewall exception for B2B correlation monitoring
 
-**Open questions for Phase 3 (Legal):**
-- What legal protections apply to a rating/review platform in US, EU, UK?
-- What are the disclosure requirements for firms operating a data-aggregation business?
-- If PropVerify receives affiliate revenue from rated firms, does this create legal liability?
-- What corporate structure best protects against SLAPP suits?
+---
+
+## 9. Top Risks Carried Forward
+
+### #1 Risk: B2B Revenue Ceiling
+Domain Expert estimates $295K-$1.17M Year 3 B2B revenue — below Phase 1 base case of $2.8M. PropVerify must be viable on B2C alone. **Action**: Phase 4 must stress-test B2C revenue scenarios independently.
+
+### #2 Risk: Screenshot Evidence Degradation
+AI-generated screenshots becoming indistinguishable from real within 12-18 months. API coverage limited to ~30% of firms natively. **Action**: Accelerate blockchain TX and cTrader API integration; monitor FPR quarterly.
+
+### #3 Risk: Cold Start Data Distribution
+600 reports total is meaningless without coverage across 20+ firms. Natural recruitment skews toward popular firms. **Action**: Phase 4 must design firm-specific recruitment tactics.
+
+### #4 Risk: Score Manipulation at Low N
+Firms with <50 reports are manipulable at $500-1,500. **Action**: Source diversity requirements + "Provisional" labels + inverse anomaly detection sensitivity.
+
+---
+
+## 10. Open Questions for Phase 3
+
+1. **Legal Advisor**: Does PropVerify's trust score create liability if a high-scored firm later collapses? What disclaimers and corporate structure limit exposure?
+2. **Legal Advisor**: Does scraping firm websites for rule data create legal exposure (ToS violations, CFAA)?
+3. **Legal Advisor**: What data protection obligations exist for trader-submitted bank statements and payout evidence (GDPR, CCPA)?
+4. **Legal Advisor**: Does the B2B model (selling analytics to firms while rating them) trigger any regulatory classification?
+5. **Legal Advisor**: Does the Verified Contributor system create employment or independent contractor classification risks?
+6. **Security Specialist → Legal Advisor**: Align security controls with KYC/AML requirements and data breach notification obligations.
+
+---
+
+*Phase 2 complete. All agents converged. Forwarding to Phase 3: Legal & Risk Assessment.*
