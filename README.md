@@ -40,7 +40,7 @@ Agents are not passive — they challenge assumptions, flag risks, identify gaps
 | `systems-architect` | Backend / Systems Architect | Technical architecture, scalability, system design |
 | `security-specialist` | Security & Fraud Specialist | Threat modeling, fraud prevention, attack surface analysis |
 | `legal-advisor` | Legal & Compliance Advisor | Regulatory analysis, compliance frameworks, risk mitigation |
-| `domain-expert` | Prop Firm Domain Expert | Industry knowledge, market mechanics, competitive landscape |
+| `domain-expert` | Industry Domain Expert | Industry knowledge, market mechanics, competitive landscape |
 | `growth-lead` | Growth & Community Lead | Go-to-market, user acquisition, community building |
 | `incentive-designer` | Incentive Designer | Tokenomics, game theory, mechanism design |
 | `ux-designer` | UX Designer | User experience, onboarding flows, interface design |
@@ -159,13 +159,13 @@ Create a new `.md` file in `.claude/agents/` following the structure of existing
 
 Edit files in `workflows/` to change phase structure, agent participation, or output requirements. Phases are independent files — you can reorder, skip, or add phases as needed.
 
-### Adapting for Different Domains
+### Adapting for Your Domain
 
-The agent definitions reference prop firm / trading verification as the default domain. To adapt:
+The system is domain-agnostic by default. To use it for your project:
 
-1. Update `docs/project-brief.md` with your domain context
-2. Modify `domain-expert.md` to reflect your industry
-3. Adjust other agents' knowledge areas as needed
+1. **Fill in `docs/project-brief.md`** with your concept — this is the primary input that shapes the entire pipeline. The more specific you are about the problem, audience, and business model, the better the output.
+2. **Optionally customize `domain-expert.md`** — the Domain Expert agent adapts to any industry based on the project brief, but you can add deeper domain grounding (specific competitors, benchmarks, industry jargon) for better results.
+3. **Run `./run.sh`** — the pipeline handles everything else.
 
 ## Design Principles
 
