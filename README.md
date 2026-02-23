@@ -37,12 +37,14 @@ Agents are not passive — they challenge assumptions, flag risks, identify gaps
 | Agent | Role | Primary Focus |
 |-------|------|---------------|
 | `product-lead` | Product Lead | Vision, problem framing, value proposition, product strategy |
-| `systems-architect` | Backend / Systems Architect | Technical architecture, scalability, system design |
-| `security-specialist` | Security & Fraud Specialist | Threat modeling, fraud prevention, attack surface analysis |
-| `legal-advisor` | Legal & Compliance Advisor | Regulatory analysis, compliance frameworks, risk mitigation |
 | `domain-expert` | Industry Domain Expert | Industry knowledge, market mechanics, competitive landscape |
+| `operations-specialist` | Operations Specialist | Facility planning, staffing, service delivery, capacity |
+| `finance-specialist` | Finance Specialist | Financial modeling, entity structure, funding, pricing |
+| `systems-architect` | Backend / Systems Architect | Technical architecture, scalability, system design |
+| `security-specialist` | Security & Fraud Specialist | Threat modeling, data protection, attack surface analysis |
+| `legal-advisor` | Legal & Compliance Advisor | Regulatory analysis, compliance frameworks, risk mitigation |
 | `growth-lead` | Growth & Community Lead | Go-to-market, user acquisition, community building |
-| `incentive-designer` | Incentive Designer | Tokenomics, game theory, mechanism design |
+| `incentive-designer` | Incentive Designer | Game theory, mechanism design, referral mechanics |
 | `ux-designer` | UX Designer | User experience, onboarding flows, interface design |
 | `data-analyst` | Data Analyst | Metrics, KPIs, data models, analytical frameworks |
 
@@ -115,6 +117,8 @@ claude-blueprint-pitch/
 │       ├── security-specialist.md
 │       ├── legal-advisor.md
 │       ├── domain-expert.md
+│       ├── operations-specialist.md
+│       ├── finance-specialist.md
 │       ├── growth-lead.md
 │       ├── incentive-designer.md
 │       ├── ux-designer.md
