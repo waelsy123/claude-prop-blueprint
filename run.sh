@@ -57,7 +57,7 @@ echo ""
 # - Uses the orchestrator agent (Product Lead + team management)
 # - High max-turns to accommodate 5 phases of multi-agent debate
 # - No --print flag: interactive mode needed for team tools
-claude --agent orchestrator \
+claude --dangerously-skip-permissions --agent orchestrator \
   --max-turns 200 \
   "You are the Blueprint Orchestrator. Begin the multi-agent blueprint generation pipeline.
 
