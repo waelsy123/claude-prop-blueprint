@@ -1,28 +1,33 @@
-# PropVerify — Blueprint Pitch
+# Therapy & Diagnosis Center for Children with Special Needs — Blueprint Pitch
 
-**The neutral trust and intelligence platform for the prop trading industry.**
+**Warsaw, Poland**
+**Prepared**: February 2026
+**Status**: Pre-launch planning
 
 ---
 
 ## Executive Summary
 
-The funded proprietary trading industry generates $2-4B annually in challenge fees across 500+ firms. Yet no neutral, verified source of truth exists to help traders distinguish legitimate firms from unreliable ones. Traders lose an estimated $500M-$1B per year on firms that don't pay, change rules retroactively, or collapse entirely. Existing information channels — affiliate blogs, manipulated Trustpilot reviews, Discord rumors, paid YouTube sponsorships — all suffer from structural conflicts of interest.
+**The problem**: Parents of children with ASD, ADHD, and developmental disabilities in Warsaw face a fragmented specialist landscape. Diagnosis takes 6-12 months through public channels. Private therapy requires driving to 3-4 separate providers across the city. No one coordinates. Parents become unpaid case managers for their own child's care.
 
-**PropVerify is the Glassdoor for prop firms.** A neutral platform where traders verify payout claims, compare firm rules transparently, and check reliability scores backed by community-submitted evidence — before spending money on a challenge.
+**The solution**: A single physical center in Warsaw providing comprehensive diagnosis (within 2 weeks) and coordinated therapy (SI, speech, psychology) under one roof. The differentiator is not any single therapy modality — it's coordination. Shared treatment plans, case conferences, cross-specialist collaboration, and a dedicated care coordinator. Parents stop driving to 4 offices and start getting a unified plan.
 
-**The "sell shovels" insight**: Every other player in the ecosystem is either a prop firm (competing for challenge fees) or an affiliate (earning commissions regardless of firm quality). PropVerify occupies the only structurally neutral position — a platform that profits from transparency itself. The more accurate and trustworthy PropVerify becomes, the more valuable it is.
+**The market**: Poland's ASD diagnoses surged 7x from 2012-2023 (~19K to ~131K). Warsaw metro has ~10,000 families in the private therapy market. The addressable market (SAM) is ~220M PLN/year. The beachhead is parents of children aged 2-5 with suspected ASD/ADHD — the most urgent, highest-value segment.
 
-**Why now**: The MyForexFunds collapse (135,000+ affected traders, $300M+ frozen) created a market of actively skeptical traders seeking verification. Regulatory scrutiny is increasing. The community is ready for a neutral arbiter.
+**The model**: Physical center, 120 m2, 3 therapy rooms (1 SI, 2 general), Bielany or Ursynow district. Private pay: therapy 150-260 PLN/session, diagnostics 1,500-2,500 PLN. Day 1 team: founder (SI therapist) + speech therapist + admin. Grows to 5 therapists + part-time psychiatrist by Month 14.
 
-**The business model**:
-- Free tier for basic firm scores (drives organic traffic and SEO)
-- Premium subscriptions ($10-$20/month) for deep data, alerts, and comparisons
-- Firm verification badges ($300-$2,000/month) for legitimate firms seeking differentiation
-- Data licensing and transparent (clearly labeled) referral partnerships
+**The numbers**:
+- Startup investment: 198,500 PLN + ~30K compliance costs = ~230K PLN
+- Total cash needed to breakeven: 320,000-385,000 PLN
+- Cash-flow breakeven: Month 6-7
+- Year 1 revenue: ~620-660K PLN
+- Year 2 revenue: ~1.1-1.2M PLN
+- Year 2 net margin: 18-22% (fully loaded)
+- Revenue ceiling (5 therapists, 80% utilization): ~102K PLN/month
 
-**Year 2 target**: 50,000-200,000 registered users, 2,000-5,000 paid subscribers, 20-50 verified firms. Revenue: $2M-$8M ARR.
+**The entity**: Hybrid — sp. z o.o. (commercial operations) + fundacja (community programs, grants, social mission). Net benefit of hybrid: ~154K PLN over 3 years vs. LLC-only.
 
-**The ask**: This blueprint details the product, technical architecture, legal framework, and growth strategy to bring PropVerify to market. The platform can be built and launched by a small team (2-4 people) with minimal capital, scaling investment as traction proves the model.
+**The ask**: 320,000-385,000 PLN in startup capital (150K personal savings + 60-100K BGK microloan + operating cash flow). No external equity required. The project is self-funding from Month 6-7 under conservative assumptions.
 
 ---
 
@@ -30,539 +35,512 @@ The funded proprietary trading industry generates $2-4B annually in challenge fe
 
 ### The Problem
 
-The funded prop firm industry has exploded from a niche institutional practice to a massive retail market. Hundreds of firms now offer trading challenges — pay $200-$1,000 to prove your skill in a simulated environment, and if you pass, trade with the firm's capital for a profit split.
+A parent in Warsaw whose 3-year-old isn't speaking faces this reality:
 
-The problem: **there is no way for traders to verify which firms are legitimate before spending money.**
+1. **Pediatrician says "let's wait."** Three visits over 6 months before a referral.
+2. **Public diagnosis (PPP) wait: 6-12 months.** The child loses a year of early intervention.
+3. **Private diagnosis: fast but isolated.** A psychiatrist gives an ASD diagnosis. Now what?
+4. **Therapy begins — fragmented.** SI therapy on Monday in Mokotow. Speech on Wednesday in Zoliborz. Psychology on Friday in Ursynow. Three providers who never speak to each other.
+5. **The parent becomes the case manager.** Relaying notes between therapists. Scheduling around Warsaw traffic. Burning through time, money, and emotional energy.
 
-The information landscape is broken:
-
-| Source | Why It Fails |
-|---|---|
-| Affiliate "Top 10" blogs | Rank firms by commission rate, not quality. Financially incentivized to promote any paying firm. |
-| Trustpilot | Easily manipulated — firms buy positive reviews, suppress negatives. Generic platform, no prop-firm-specific criteria. |
-| Discord/Telegram | Anecdotal, ephemeral, unsearchable. Can't distinguish genuine experiences from paid shills. |
-| YouTube reviews | Majority are paid sponsorships. Disclosed (if at all) in fine print. Entertainment, not analysis. |
-| Reddit | Authentic but fragmented, unsearchable, and unverified. No aggregate data. |
-
-**The cost:**
-
-- Individual traders lose $500-$3,000/year on unreliable firms
-- Legitimate firms spend 30-50% more on acquisition because they must overcome industry-wide distrust
-- Experienced traders — the highest-value segment — avoid prop firms entirely, suppressing market growth
-- The MyForexFunds shutdown alone affected 135,000+ traders with $300M+ in frozen funds, and no early-warning system existed
+The coordination gap isn't just an inconvenience — it produces worse outcomes. When a speech therapist doesn't know what the SI therapist observed last week, they can't adapt their approach. When a psychologist doesn't have the diagnostic team's full assessment, they work with incomplete information.
 
 ### The Opportunity
 
-No existing solution combines neutrality, verification, prop-firm specificity, data aggregation, and timeliness. This white space is the opportunity.
+- **ASD diagnoses in Poland**: ~131,000 in 2023 (7x increase from 2012)
+- **Warsaw metro TAM**: ~220M PLN/year in private pediatric therapy
+- **SOM Year 1**: 720K-1.14M PLN (optimistic); ~620-660K PLN (conservative)
+- **Supply gap**: Private therapy capacity in Warsaw is growing but structurally fragmented. No dominant player owns the "coordinated center" positioning.
+- **Demand drivers**: Rising ASD awareness, inclusive education mandates creating school demand, 6-12 month public system wait times pushing parents to private sector.
 
-The market is primed:
-- **Post-crisis awareness**: Traders are actively seeking verification tools
-- **Data availability**: Trading platforms generate verifiable data (account statements, payout records)
-- **Regulatory tailwinds**: Increasing regulatory scrutiny benefits platforms that help traders verify legitimacy
-- **Analogous success**: Glassdoor ($200M+ ARR), G2 ($100M+ ARR), and similar review platforms have proven this model in other verticals
+### Why Now
 
-### Market Sizing
-
-| Level | Size | Methodology |
-|---|---|---|
-| **TAM** | $800M-$1.2B/year | 3-5M global traders × $200-$600 avg challenge spend + adjacent intelligence revenue |
-| **SAM** | $120M-$200M/year | 1-2M English-speaking traders × 5-10% paid conversion × $120-$200/year + firm subscriptions |
-| **SOM (Year 1-2)** | $2M-$8M/year | 50K-100K registered users, 3-5% paid conversion, 20-50 firm badges |
+1. **Inclusive education reform (2017)** is driving structural demand. Teacher-specialist FTE in schools grew 134% from 2021-2024.
+2. **ASD diagnostic capacity** is still far below demand — public wait times show no sign of reducing.
+3. **Parent sophistication is rising** — parents in Warsaw Facebook groups (35,000+ members) actively seek and share information about therapy quality.
+4. **Competitive landscape is fragmented** — no Warsaw player has claimed the "coordinated center" positioning convincingly.
 
 ---
 
 ## 2. Solution & Value Proposition
 
-### What PropVerify Does
+### Core Thesis: Coordination Is the Product
 
-PropVerify aggregates, verifies, and scores prop firm data from community submissions, producing a transparent, neutral intelligence layer for the prop trading industry.
+The center doesn't compete on any single therapy modality. It competes on integration.
 
-**For traders:**
-- Search any prop firm and see a composite reliability score (0-100) based on verified community data
-- Read evidence-backed reviews from real traders (not anonymous, unverified opinions)
-- Compare firms side-by-side on payout reliability, rule clarity, community sentiment, and value
-- Get alerts when a firm's score changes (early warning system)
-- Access historical trends (is this firm getting better or worse?)
+**The value proposition has two layers:**
 
-**For legitimate prop firms:**
-- Earn a "PropVerify Verified" badge that reduces customer acquisition cost
-- Differentiate from unreliable competitors through third-party credibility
-- Respond to reviews and engage with community feedback
-- Access competitive intelligence (anonymized, aggregated)
+1. **Acquisition message** (what gets parents in the door): "Comprehensive diagnosis within 2 weeks. All therapies in one place. One intake, one plan, one team."
+2. **Retention reality** (what keeps them): Deep clinical coordination — shared treatment plans, case conferences, cross-therapist notes, monthly progress reports. This is what parents can't get elsewhere.
 
-### Value Proposition
+### How Coordination Works Operationally
 
-**PropVerify lets traders see verified payout data and firm reliability scores before spending money on a challenge — turning hours of uncertain research into a 30-second confident decision.**
+| Mechanism | Frequency | Time Cost | Purpose |
+|---|---|---|---|
+| Shared treatment plan (Google Doc per child) | Updated weekly by each therapist | 5 min/week | Unified clinical picture |
+| Case conferences | New clients: weekly (10 min). Stable: every 6 weeks (10-15 min). Flagged: weekly (15 min). All: quarterly deep review (30 min) | ~6-10 hrs/week total | Cross-specialist alignment |
+| Weekly team meeting | Monday 12:30-13:00, flagged cases only | 30 min | Rapid issue resolution |
+| Session notes | Same-day completion in Proassist, cross-therapist readable | 5-10 min/session | Continuous information flow |
+| Care coordinator | 1:30 family ratio from Month 4-6 | Full-time role | Parent communication hub |
 
-### Moment of Magic
+**Session cap: 5/day per therapist** (6th slot = coordination time). This is the operational cost of the differentiator.
 
-A trader considering a $500 challenge at a firm they found through a YouTube ad searches PropVerify and instantly sees:
+### Services
 
-- **Score: 72/100** (based on 340 verified payouts from 890 funded traders)
-- **Rule Clarity: 45/100** (3 documented retroactive rule changes)
-- **Trend: Declining** (down 8 points over 90 days)
-- **Community: Mixed** (trending negative)
-- **Comparison**: Two alternative firms with better scores at similar prices
-
-In 30 seconds, the trader makes a more informed decision than hours of Discord research would produce.
+| Service | Price | Provider |
+|---|---|---|
+| Sensory Integration (SI) therapy | 150-200 PLN/session | Founder + hired SI therapist (Month 8) |
+| Speech therapy | 150-200 PLN/session | Hired speech therapist |
+| Psychological therapy | 180-220 PLN/session | Hired psychologist (Month 2-3) |
+| Comprehensive ASD/ADHD diagnosis | 1,500-2,500 PLN/package | Psychiatrist + psychologist + SI assessment |
+| B2B school training | 2,000-4,000 PLN/session | Founder + team (Year 2) |
 
 ---
 
 ## 3. Target Audience
 
-### Primary: "Research-First Trader" — Marcus
+### Beachhead: Segment A — "The Searcher"
+Parents of children 2-5 with suspected but undiagnosed ASD/ADHD. ~2,500-3,500 families in Warsaw actively seeking evaluation. Highest LTV (diagnostic package + ongoing therapy = 20,000-30,000 PLN). Find therapists via Facebook groups, Google search, pediatrician referral.
 
-| Attribute | Detail |
-|---|---|
-| Demographics | Male, 25-40, intermediate trader (1-3 years), US/EU/UK/SEA |
-| Financial context | $40K-$100K primary income, trading is a serious side pursuit |
-| Prop firm history | Attempted 2-5 challenges, passed at least one, been burned at least once |
-| Behavior | Spends 2-5 hours researching before each challenge purchase |
-| Current process | Reads Reddit, watches YouTube, asks Discord — still uncertain |
-| Core pain | "I've wasted $2,000 on firms that didn't pay. I don't trust reviews anymore." |
-| Willingness to pay | $10-$30/month for reliable intelligence |
+### Segment B — "The Exhausted Coordinator"
+Parents managing 2-4 fragmented providers for a diagnosed child. ~4,000-6,000 families in Warsaw. Switch trigger: logistics breakdown or hearing "therapists actually talk to each other at this center."
 
-### Secondary: "Volume Trader" — Sarah
+### Segment C — "The First-Timer"
+Parents seeking single-modality SI or speech therapy. ~5,000-8,000 families. Gateway to multi-service care — ~20-30% discover broader needs during therapy.
 
-Active in 3+ challenges simultaneously. Treats challenges as a portfolio. Needs rapid assessment. Power user who both contributes and consumes data at high velocity.
-
-### Tertiary: "Prop Firm Operator" — James
-
-Founder/ops lead at a legitimate mid-tier firm. Frustrated that 40% of marketing budget goes to overcoming trust objections. Would pay premium for verified credibility signal.
+### Segment D — Schools (Year 2 B2B)
+~300 kindergartens and primary schools in target districts. Budget: 15-30K PLN/year for external training. Not a launch channel.
 
 ---
 
 ## 4. Competitive Landscape
 
-| Existing Solution | Strength | Weakness | PropVerify Differentiation |
+| Competitor | Strength | Weakness | Our Differentiation |
 |---|---|---|---|
-| **Trustpilot** | Brand recognition | Easily gamed, generic, no verification | Purpose-built, verified, structured scoring |
-| **WikiFX** | Some firm data | Monetized by ads, outdated, poor UX | Community-driven, real-time, modern |
-| **PropFirmMatch** | Comparison tool | Affiliate-funded conflict of interest | Neutral funding model, verified data |
-| **Forex Peace Army** | Long-running, some investigations | Outdated, pay-to-remove allegations | Modern, transparent, community-governed |
-| **Reddit / Discord** | Authentic, no commercial bias | Unstructured, unsearchable, ephemeral | Structured, persistent, aggregated |
-| **YouTube reviewers** | Accessible, high-reach | Pay-to-play, no standardization | Data-driven, transparent methodology |
+| **Centrum Terapii Alma** | Scale (12+ cities), speed messaging, aggressive marketing | "Chain" perception, inconsistent quality across locations | Depth + coordination vs. their volume |
+| **Fundacja Synapsis** | 35 years of credibility, strongest ASD brand in Poland | Slow access (likely wait times), not commercially aggressive | Speed + accessibility. "Start here this week while you wait for Synapsis." |
+| **ASYSTA** | Deep specialization (12 months+), multi-modality, local trust | Limited digital presence, spolka cywilna limits growth | Stronger digital presence + explicit coordination infrastructure |
+| **Kids Medic** | Modern branding, multi-location, broad pediatric services | Breadth dilutes specialization | Out-specialize them on developmental therapy |
 
-**Sustainable competitive advantage**: PropVerify's moat deepens with data. Every review, payout report, and evidence submission makes scores more accurate and the platform more valuable. This is a network effect — more contributors attract more searchers, which attracts more contributors. Competitors cannot replicate the dataset without the community.
+**Competitive moat**: The coordination infrastructure (SOPs, case conferences, shared plans, care coordinator) is operationally costly to build and maintain. It requires: therapist buy-in, protected non-billable time, cultural commitment, and management discipline. This is hard to copy because it requires sustained operational investment, not just a marketing claim.
 
 ---
 
-## 5. Product Design
+## 5. Service Design & Operations
 
-### 5.1 User Experience
+### Facility
+- **Size**: 120 m2, 3 rooms (1 SI @ 30 m2, 2 general @ 15 m2), reception, admin, storage, restrooms
+- **Location**: Bielany or Ursynow (family demographics, transit access, reasonable rent ~7-9K PLN/month)
+- **Design**: Sensory-friendly — warm LED, sound-absorbing materials, no fluorescents, neutral colors, multiple textures in waiting area
+- **SI room**: Reinforced ceiling, suspension equipment, climbing structures, therapy swings, ball pit, trampoline
 
-**Design principles:**
-1. **No signup wall for discovery.** Firm score pages are public, SEO-indexed, and accessible. Users experience value before creating an account.
-2. **Signup unlocks depth.** Free users see the overall score and recent reviews. Registered users see full breakdowns. Premium users see trends, alerts, and raw data.
-3. **Contribution is natural, not forced.** Prompted contextually ("You viewed FTMO 3 times — have you traded with them?") but never required.
-4. **Mobile-first.** The primary path is: Discord link → PropVerify firm page → on a phone.
+### Daily Operations
+- Sessions: 50 min + 10 min changeover, 8:00-18:00 (10 slots/room/day)
+- Therapist cap: 5 sessions/day (6th slot = coordination)
+- Block scheduling for multi-service families
+- Founder: 2 protected non-clinical hours/day
 
-**Core screens:**
-- **Firm Score Page**: Overall score, component breakdown, recent reviews, rule summary, comparison prompt (see wireframe in Phase 4 output)
-- **Comparison View**: Side-by-side firm comparison on all score dimensions
-- **Search/Browse**: Search by firm name, filter by category (forex, futures, crypto), sort by score component
-- **Contribution Flow**: Guided review submission with evidence upload and OCR pre-filling
-- **User Dashboard**: Watched firms, alerts, reputation status, submitted reviews
+### Staffing Sequence
 
-### 5.2 Scoring Engine
-
-PropVerify's core product is the **Firm Score** — a composite rating calculated from community-submitted, verified data.
-
-| Component | Weight | What It Measures |
+| Timeline | Team | Monthly Payroll |
 |---|---|---|
-| Payout Reliability | 30% | % of funded traders reporting payouts, average payout time |
-| Rule Clarity | 20% | Consistency, transparency, no retroactive changes |
-| Longevity & Stability | 15% | Operating history, continuity, ownership stability |
-| Community Sentiment | 15% | Net sentiment from reviews, trend direction |
-| Transparency | 10% | Data sharing with PropVerify, dispute responsiveness |
-| Value | 10% | Fee fairness relative to payout potential and competitors |
+| Day 1 | Founder (SI) + speech therapist + part-time admin | ~13,500 PLN |
+| Month 2-3 | + psychologist | ~20,500 PLN |
+| Month 3-4 | + part-time psychiatrist (B2B, 2 days/month) | ~23,500 PLN |
+| Month 4-6 | Admin → care coordinator | ~25,000 PLN |
+| Month 8 | + 4th therapist | ~32,500 PLN |
+| Month 14 | + 5th therapist | ~40,000 PLN |
 
-**Methodology safeguards:**
-- **Bayesian averaging** adjusts for small sample sizes (2 perfect reviews ≠ better than 200 good reviews)
-- **Time decay** weights recent data more heavily than old data
-- **Outlier detection** flags extreme submissions for review
-- **Reputation weighting** gives more influence to high-reputation contributors
-- **Published methodology** — the formula is public, auditable, and open to community feedback
-
-### 5.3 Verification Pipeline
-
-Three-tier verification for submitted evidence:
-
-| Tier | Method | Speed | Confidence |
-|---|---|---|---|
-| **Automated** | OCR extraction, metadata analysis, duplicate detection, format consistency | Seconds | Medium |
-| **Community** | High-reputation users validate/flag submissions | Hours-days | Medium-High |
-| **Staff audit** | Random sampling + all disputed submissions reviewed by staff | Days | High |
-
-**Long-term goal**: Direct API integration with trading platforms (MetaTrader, cTrader) to automate verification and eliminate reliance on screenshots.
-
-### 5.4 Incentive Design
-
-**Reputation points** (non-transferable, non-monetary):
-- Submit a review: +5 points
-- Attach verified evidence: +20 points
-- Community upvotes: +2 per upvote
-- Fraudulent submission: -50 points + account review
-
-Reputation unlocks platform privileges (verification powers, early access features), not cash. This keeps the system aligned: contributors earn trust, not money.
-
-**Firm verification badges** ($300-$2,000/month):
-- Tiers: Basic (claimed profile), Verified (data shared), Premium (audited)
-- Quarterly renewal based on continued metrics
-- The badge is a trust signal that reduces firm CAC — firms pay because it works, not because it's required
-
-**Anti-gaming measures:**
-- New accounts have low score influence for 60 days (prevents astroturfing)
-- Cluster detection identifies coordinated submission patterns
-- Rate limiting prevents review bombing
-- Anomaly detection flags sudden score swings for staff review
-- Dispute resolution process protects both honest contributors and reviewed firms
+### Therapist Retention
+- Salaries: 7,000-7,500 PLN gross + employer ZUS
+- Revenue sharing: 5-10% above 50K PLN/month
+- Professional development: 1,500-3,000 PLN/year
+- No therapist >30% of caseload
+- Career paths: senior therapist, clinical lead, training specialist
 
 ---
 
-## 6. Technical Architecture
+## 6. Technology Architecture
 
-### Overview
+### Core Stack
 
-PropVerify is architecturally simple — a **web application with a database, a scoring engine, and an evidence processing pipeline**. It is not a trading platform or real-time system.
-
-**Stack:**
-- **Frontend + Backend**: Next.js (server-rendered for SEO, React for interactivity)
-- **Database**: PostgreSQL (via Supabase for auth, storage, and realtime)
-- **Object Storage**: S3-compatible (evidence files, screenshots)
-- **Cache**: Redis (session management, rate limiting, computed score caching)
-- **Hosting**: Vercel (frontend) + managed database
-- **CDN**: Cloudflare (performance, DDoS protection, bot detection)
-- **OCR**: Google Cloud Vision or AWS Textract (evidence processing)
-- **Analytics**: PostHog or Plausible (privacy-compliant)
-
-### Key Architecture Decisions
-
-| Decision | Choice | Rationale |
+| Component | Product | Cost |
 |---|---|---|
-| Monolith vs. microservices | Monolith with module boundaries | Simpler to build, deploy, and debug at early stage. Can decompose later. |
-| Database | PostgreSQL | Relational data fits naturally. JSON columns for semi-structured data. Full-text search built in. |
-| Framework | Next.js | SSR for SEO (critical for a review site). Large ecosystem. Good hosting options. |
-| Verification approach | Hybrid (automated + community + staff) | Pure automation is gameable. Pure manual doesn't scale. Hybrid balances quality and cost. |
+| Practice management | Proassist (proassist.pl) | 200-300 PLN/month |
+| Collaboration | Google Workspace Business | 80-135 PLN/month |
+| Parent communication | WhatsApp Business (logistics only) + Proassist | 0-100 PLN/month |
+| Website | Proassist basic → WordPress (Month 3-6) | 0-100 PLN/month |
+| **Total** | | **380-635 PLN/month** |
 
-### Infrastructure Costs
+### Critical Pre-Contract Verification
+Proassist audit logging must be confirmed before contract: patient record access logging, modification logging, authentication events. **Deal-breaker if absent.**
 
-| Stage | Monthly Cost | Key Drivers |
-|---|---|---|
-| Launch (1-5K users) | $100-$300 | Supabase pro, Vercel pro, minimal storage |
-| Growth (5-50K users) | $300-$1,500 | Database scaling, storage, CDN |
-| Scale (50K-200K users) | $1,500-$5,000 | Compute, read replicas, OCR API costs |
-
-This is deliberately lean. PropVerify is a CRUD application with a scoring engine, not a high-frequency trading system.
+### WhatsApp Policy
+- **Permitted**: Appointment reminders, logistics, brief session summaries (with opt-in consent)
+- **Prohibited**: Detailed clinical observations, diagnostic results, progress reports, medication discussions, photos/videos of children
 
 ---
 
-## 7. Security & Risk Management
+## 7. Security & Data Protection
+
+### Pre-Opening Requirements (Non-Negotiable)
+1. DPIA completion (3-6K PLN, 2-4 weeks)
+2. 5 consent forms + custody verification procedure
+3. Data Processing Agreements with Proassist and Google
+4. Transfer Impact Assessment for cross-border data (Google, Meta)
+5. Device encryption + 2FA on all systems
+6. Staff RODO training (2 hours)
+7. Child protection policy + mandatory reporting protocol
+8. Breach notification procedure (UODO within 72 hours)
 
 ### Top Threats
-
-| # | Threat | Risk Score | Mitigation |
-|---|---|---|---|
-| 1 | Coordinated fake positive reviews from firms | 25 (Critical) | Reputation weighting, cluster detection, 60-day new-account dampening, evidence requirements, staff audits |
-| 2 | Smear campaigns with fake negative reviews | 20 (High) | Evidence requirements for negative claims, anomaly detection, dispute resolution, rate limiting |
-| 3 | Legal threats / SLAPP suits from poorly-rated firms | 16 (High) | Section 230 protection, transparent methodology, media liability insurance, retained counsel |
-| 4 | Evidence fabrication (Photoshop/AI screenshots) | 12 (Medium) | OCR consistency checks, metadata analysis, multi-evidence correlation, long-term API integration |
-| 5 | PII exposure from evidence submissions | 12 (Medium) | Auto-redaction pipeline, privacy-first defaults, clear submission guidelines |
-
-### Security Roadmap
-
-| Phase | Controls |
-|---|---|
-| Launch | Email verification, rate limiting, HTTPS, input sanitization, EXIF metadata analysis, bot detection |
-| Month 3-6 | MFA, reputation system live, anomaly detection, automated PII redaction, dispute resolution |
-| Month 6-12 | NLP review analysis, advanced cluster detection, staff audit workflow |
-| Year 2+ | Platform API integrations (eliminate screenshot reliance), ML fraud scoring |
-
-### Fraud Scenario: Coordinated Astroturfing
-
-A firm hires freelancers to create 50-100 accounts and submit fake positive reviews.
-
-**Defenses**: Account creation timing clusters are detectable. New accounts contribute minimal score weight for 60 days. Evidence metadata is cross-referenced. Writing pattern analysis (NLP) detects similar phrasing. Sophisticated long-game attacks remain a residual risk — mitigated by community verification and statistical outlier detection.
+1. WhatsApp message to wrong parent (highest probability)
+2. Lost/stolen laptop with patient data
+3. Ex-employee retaining system access
+4. Custody dispute over data access
+5. UODO investigation (children's health data is a 2025-2026 enforcement priority)
 
 ---
 
 ## 8. Legal & Compliance
 
-> *This section is analysis, not legal advice. Engage qualified counsel before making compliance decisions.*
+### Entity Structure: Fundacja + Sp. z o.o. Hybrid
 
-### Regulatory Classification
+**Sp. z o.o.** (Month -3): Commercial operations, employment, medical registration, revenue, profit.
+**Fundacja** (Month -2 to -1): Community programs (workshops, support groups), grant applications, social mission, donations.
 
-PropVerify is a **consumer review and data aggregation platform**. It does not require financial services licensing because it does not:
-- Execute trades (no broker-dealer registration)
-- Provide personalized investment advice (no investment adviser registration)
-- Hold or transmit money (no money transmitter registration)
-- Issue securities or tokens (no securities registration)
+Fundacja is ACTIVE from opening — runs community/educational activities that serve as both marketing and grant track record. Net Year 1 cost: 0-8K PLN after Warsaw municipal grant offset. Net 3-year benefit: ~154K PLN vs. LLC-only.
 
-This "sell shovels" model is structurally less regulated than operating a prop firm.
+### Key Registrations
+- Podmiot leczniczy (RPWDL): Mandatory. Filed Month -1. Confirmed before psychiatrist starts (Month 3-4).
+- Sanepid inspection: Pre-opening. Hard gate.
+- PSP fire safety opinion: Pre-opening. Hard gate for children's facility.
+- Building code change-of-use notification: 30 days processing.
 
-### Key Legal Protections
+### Employment Model
+- Core therapists: UoP (employment contracts). Non-negotiable given 2026 PIP reclassification reform.
+- Psychiatrist: B2B contract (genuine independent contractor; 2 days/month; multiple clients).
+- Admin/coordinator: UoP.
 
-| Protection | Jurisdiction | What It Covers |
-|---|---|---|
-| **Section 230 (CDA)** | US | Immunity for hosting user-generated content, provided PropVerify doesn't materially alter submissions |
-| **Section 5 (Defamation Act 2013)** | UK | Defense for operators of websites hosting user-generated content |
-| **Fair comment / honest opinion** | US/UK/EU | Published methodology and data-driven scores are protected as opinion/analysis |
-| **First Amendment** | US | Editorial decisions about scoring methodology are protected speech |
-
-### Material Legal Risks
-
-| Risk | Probability | Mitigation |
-|---|---|---|
-| Defamation lawsuit from poorly-rated firm | 60%+ (expect it) | Section 230, transparent methodology, media liability insurance ($10-$30K/yr), retained counsel |
-| GDPR compliance failure | 30% | Privacy-by-design, auto-PII-redaction, data minimization, DPA procedures |
-| FTC enforcement on affiliate disclosures | 25% | Clear, conspicuous disclosure on all affiliate content |
-
-### Recommended Corporate Structure
-
-**Phase 1**: Delaware LLC — simple, protective, cheap.
-**Phase 2**: EU representative (GDPR Art. 27) when EU users exceed 30% of base.
-**Phase 3**: Convert to C-Corp when raising institutional capital.
-
-### Compliance Roadmap
-
-| Phase | Actions | Cost |
-|---|---|---|
-| Pre-launch | Entity formation, ToS, privacy policy, FTC disclosure compliance | $5K-$10K |
-| Launch | DMCA process, cookie consent, data processing records | $2K-$5K |
-| Month 3-6 | Media liability insurance, retained counsel, trademark filing | $15K-$35K |
-| Year 2 | EU subsidiary or Art. 27 representative, DPIA, DSA compliance | $10K-$25K |
-
-**The critical line not to cross**: Do not provide personalized firm recommendations ("you should use Firm X"). Present data and let users decide. The moment PropVerify recommends specific firms to specific users, it may trigger investment adviser considerations.
+### Showstoppers (All Resolvable)
+1. Podmiot leczniczy registration (resolved by filing pre-opening)
+2. DPIA before any data collection (resolved by budgeting 3-6K PLN + 2-4 weeks)
+3. Consent forms before first client (resolved by legal template development)
+4. Psychiatrist credentials verification (resolved by pre-engagement verification)
+5. OC professional liability insurance (resolved by purchasing before opening)
+6. Child protection policy + mandatory reporting protocol (resolved by policy development + staff training)
 
 ---
 
 ## 9. Go-to-Market Strategy
 
-### Channel Priority
+### Channel Sequence
 
-| # | Channel | Why | CAC | Timeline |
-|---|---|---|---|---|
-| 1 | **SEO** | Traders search "[Firm] review" before buying. Highest-intent, lowest-cost. | $1-$3 | Month 1+ (compounds) |
-| 2 | **Discord/Telegram communities** | Where traders actually discuss firms daily. Trust built at the source. | $3-$8 | Month 1+ |
-| 3 | **Twitter/X** | Public-facing content, firm score updates, industry commentary | $2-$5 | Month 1+ |
-| 4 | **YouTube partnerships** | Partner with mid-tier trading creators (50K-200K subs) for honest reviews | $5-$15 | Month 2+ |
-| 5 | **Reddit** | Authentic engagement in r/proptrading, r/Forex, r/FuturesTrading | $1-$4 | Month 1+ |
-| 6 | **Paid search** | High-intent but expensive. Scale when conversion data exists. | $8-$20 | Month 6+ |
+**Pre-launch (Month -3 to 0)**: Zero cost. Founder's network (50-100 contacts), Facebook group organic engagement (6-8 weeks genuine participation), pediatrician visits (10-15 practices), ZnanyLekarz profiles, one pre-launch workshop (via fundacja).
 
-### Launch Sequence
+**Launch (Month 0-3)**: ~2-3K PLN/month. Google Ads (1-2K PLN/month for "diagnoza ASD Warszawa," "terapia SI Bielany"), Google Business Profile, Founding Families program (20 families, 15% off for 3 months), SEO/blog (2 posts/month), monthly workshops (via fundacja).
 
-1. **Pre-launch (6-8 weeks)**: Build MVP with 50 firm profiles. Publish scoring methodology. Backtest against known failures ("PropVerify would have flagged MyForexFunds months before collapse"). Seed Discord with 100 beta contributors.
+**Growth (Month 4-12)**: ~3-4.5K PLN/month. Polecam referral program activates (target: 40% of new intake by Month 9), content marketing compounds, kindergarten outreach, community events (via fundacja), Instagram.
 
-2. **Soft launch (weeks 8-12)**: Launch publicly with beta label. SEO pages live. Engage in 20 Discord communities. Collect feedback aggressively. Target: 1,000 users, 200 reviews.
+**Year 2+**: B2B school contracts (3-5 active by Year 2 end), expanded workshop series, ZnanyLekarz premium.
 
-3. **Public launch (month 3-4)**: Remove beta label. Launch firm verification badges. Publish first "PropVerify Quarterly Prop Firm Report." YouTube creator partnerships. Target: 5,000 users, 10 verified firms.
+### Pre-Launch Pipeline Target
+15-20 committed Founding Families before Day 1. Achieved through: founder's network (5-10), Facebook engagement (5-8), pediatrician referrals (2-4), pre-launch workshop (3-5).
 
-4. **Growth (month 4-12)**: Scale SEO. Launch premium subscriptions. Build Discord bot for trading communities. Target: 20,000-50,000 users, 500-2,000 paid subscribers.
+### Year 1 Marketing Budget
+~53,500 PLN (~7-8% of projected revenue). Can function at near-zero if cash constrained (delays breakeven by 1-2 months).
 
-### Trust-Building Strategy
-
-The most powerful trust signal: **backtest PropVerify's scoring against historical firm failures.** If the scoring system would have flagged firms that later collapsed, publish this analysis prominently. "Here's what PropVerify's score for MyForexFunds would have looked like in the 6 months before shutdown" — this is the proof that scores are predictive, not just descriptive.
-
-### Community Flywheel
-
-```
-Trader gets burned by a firm → Searches for verification →
-Finds PropVerify → Sees value → Signs up →
-Submits their experience → Data improves scores →
-Better scores attract more searchers → More searchers attract more contributors →
-(Flywheel accelerates)
-```
+### Trust-Building Roadmap
+Pre-launch: pricing transparency, real facility photos, founder credentials.
+Month 0-3: 10-15 Google reviews (4.5+ avg), responsive communication (<4h).
+Month 4-6: First progress reports ("moment of magic"), referral program activating.
+Month 7-12: 30-50 reviews, 40%+ organic referral, 3-5 referring pediatricians.
 
 ---
 
 ## 10. Metrics & Success Criteria
 
-### North Star Metric
+### One Metric That Matters
+**Monthly Billable Sessions (MBS)**: M1-3: 150+ | M4-6: 250+ | M7-12: 350+ | M13+: 450+
 
-**Verified data submissions per week** — this is the metric that drives everything else. More data → better scores → more traffic → more users → more contributors → more data.
+### AARRR Growth Funnel
 
-### Key Metrics
-
-| Category | Metric | Target (Month 6) | Target (Month 12) |
-|---|---|---|---|
-| Awareness | Monthly unique visitors | 30,000 | 100,000 |
-| Acquisition | Registration rate | 7% | 10% |
-| Activation | Users searching 2+ firms within 7 days | 35% | 40% |
-| Retention | 30-day return rate | 25% | 30% |
-| Revenue | Premium conversion rate | 3% | 5% |
-| Data | Verified submissions per week | 100 | 500 |
-| B2B | Firms with verification badges | 10 | 50 |
+| Stage | Key Metric | Target |
+|---|---|---|
+| Awareness | Weekly inquiry volume | 5+/week M1, 10+/week M6 |
+| Acquisition | Inquiry-to-booking rate | >60% |
+| Acquisition | Lead response time | <2 hours |
+| Activation | 3 sessions in 21 days | 70% |
+| Retention | Session continuity rate | >90% (excl. summer) |
+| Revenue | Multi-service rate | >40% of families |
+| Referral | Organic referral rate | >40% by Month 9 |
 
 ### Product-Market Fit Signal
+Organic referral rate exceeding 40% of new client intake by Month 9.
 
-PropVerify has product-market fit when:
-- Organic traffic grows 15%+ month-over-month without increasing marketing spend
-- User-submitted reviews grow faster than user registrations (contribution rate increasing)
-- Prop firms proactively reach out for badges (inbound > outbound sales)
-- Traders cite PropVerify scores in Discord/Reddit discussions (brand becomes a reference)
+### 5 Early Warning Signals
+1. Inquiry rate drop >25% below target for 2 consecutive weeks
+2. Session note completion below 85%
+3. Cash runway below 1.5 months
+4. Cancellation/no-show rate above 15%
+5. Zero waitlist for 3+ consecutive weeks
 
 ---
 
 ## 11. Roadmap
 
-| Phase | Focus | Key Milestones | Team Size |
-|---|---|---|---|
-| **Month 1-2** | MVP Build | 50 firm profiles, scoring engine, review submission, basic verification | 2 (founder + developer) |
-| **Month 3-4** | Soft Launch + Iteration | 1,000 users, 200 reviews, feedback-driven iteration, SEO pages live | 2-3 |
-| **Month 4-6** | Public Launch | 5,000 users, firm badge program, premium tier, community Discord | 3-4 |
-| **Month 6-12** | Growth | 20K-50K users, 2,000 paid subs, 50 firm badges, Discord bot, content pipeline | 4-6 |
-| **Year 2** | Scale & Expand | 100K+ users, expand to crypto/futures niches, API for partners, possible mobile app | 6-10 |
-| **Year 3** | Platform & Moat | Industry-standard reference, platform API integrations (automated verification), international expansion, data licensing | 10-15 |
+### Month -4 to -3: Pre-Formation
+- Engage healthcare lawyer (2-5K PLN retainer)
+- Engage accountant for hybrid structure
+- Verify lease permits medical/therapy use
+- Begin founder's Facebook group engagement
+
+### Month -3 to -1: Formation & Buildout
+- Register sp. z o.o. via S24 (Week 1-2)
+- Form fundacja (Week 2-8)
+- Sign lease, begin buildout
+- Website live, ZnanyLekarz profiles up
+- Pediatrician visits begin
+- DPIA work starts
+- First pre-launch workshop (via fundacja)
+
+### Month -1 to 0: Pre-Opening
+- Complete DPIA + consent forms
+- Purchase OC insurance
+- File podmiot leczniczy RPWDL application
+- Sanepid + PSP inspections
+- Staff hiring + RODO training
+- Founding Families recruitment (target: 15-20)
+- Google Ads prepared
+
+### Month 0: Opening
+- SI therapy + speech therapy begin
+- Google Ads go live
+- 15-20 Founding Families in first sessions
+
+### Month 1-3: Stabilization
+- RPWDL registration confirmed
+- Psychologist joins
+- First quarterly access review
+- Utilization target: 35% → 50%
+- First Google reviews accumulating
+
+### Month 3-4: Diagnostic Launch
+- Psychiatrist engaged (B2B, kierownik role)
+- Diagnostic services begin
+- Full coordination protocol active
+
+### Month 4-6: Growth
+- Admin → care coordinator
+- Polecam referral program activates
+- Utilization target: 60%
+- Warsaw municipal grant applications (via fundacja)
+- Breakeven: Month 6-7
+
+### Month 7-12: Scale
+- 4th therapist hired (Month 8)
+- Utilization target: 75-80%
+- 40%+ organic referral rate by Month 9
+- B2B school relationship building begins
+- 30-50 Google reviews
+
+### Month 13-18: Maturity
+- 5th therapist (Month 14)
+- Revenue ceiling: ~102K PLN/month
+- B2B school contracts active (3-5)
+- PFRON eligibility reached (Month 24 of fundacja)
+- Investment fully recovered: Month 14-16
 
 ---
 
 ## 12. Financial Model
 
-### Revenue Projections
+### Revenue Projections (Base Case)
 
-| Revenue Stream | Month 6 | Month 12 | Year 2 |
-|---|---|---|---|
-| Premium subscriptions (traders) | $15K-$40K | $90K-$300K | $500K-$2M |
-| Firm verification badges | $5K-$20K | $30K-$100K | $200K-$1M |
-| Transparent referral/affiliate | $5K-$15K | $30K-$100K | $200K-$800K |
-| Data licensing / API | $0 | $0-$10K | $50K-$200K |
-| **Total** | **$25K-$75K** | **$150K-$510K** | **$950K-$4M** |
+| Period | Revenue | Costs | Net | Cumulative |
+|---|---|---|---|---|
+| Startup | 0 | ~230,000 | -230,000 | -230,000 |
+| Year 1 | ~620-660K PLN | ~780-830K PLN | -120 to -170K | -120 to -170K deficit |
+| Year 2 | ~1.1-1.2M PLN | ~830K PLN | 270-370K operating | 150-250K cumulative |
 
-### Cost Structure
+### Key Financial Metrics
 
-| Cost Category | Month 6 | Month 12 | Year 2 |
-|---|---|---|---|
-| Infrastructure | $300-$800 | $800-$2,000 | $2,000-$5,000 |
-| Team (2-4 people) | $20K-$40K/mo | $30K-$50K/mo | $50K-$100K/mo |
-| Legal & compliance | $2K-$5K/mo | $2K-$5K/mo | $3K-$8K/mo |
-| Marketing & content | $1K-$3K/mo | $3K-$10K/mo | $10K-$30K/mo |
-| **Total monthly burn** | **$23K-$49K** | **$36K-$67K** | **$65K-$143K** |
-
-### Unit Economics
-
-| Metric | Target |
+| Metric | Value |
 |---|---|
-| CAC (paid user) | $30-$80 |
-| LTV (paid user) | $120-$300 (10-18 month retention × $12-$15/month) |
-| LTV:CAC | 3:1 to 5:1 |
-| Gross margin | 80%+ (digital product with minimal COGS) |
-| Payback period | 2-5 months |
+| Startup investment | ~230,000 PLN (198.5K + ~30K compliance) |
+| Total cash needed | 320,000-385,000 PLN |
+| Cash-flow breakeven | Month 6-7 |
+| Investment recovery | Month 14-16 |
+| Year 2 operating margin | ~35% (pre-tax, pre-bonus) |
+| Year 2 net margin | 18-22% (fully loaded) |
+| Revenue ceiling (5 therapists, 80%) | ~102K PLN/month |
 
-### Path to Profitability
+### Funding
 
-At ~3,000-4,000 paid subscribers + 30 firm badges, monthly revenue covers monthly costs. This is achievable within 12-18 months with the growth trajectory outlined above.
+| Source | Amount | Status |
+|---|---|---|
+| Personal savings | 150,000 PLN | Available |
+| BGK microloan | 60,000-100,000 PLN | To apply |
+| Operating cash flow | Covers costs from Month 6-7 | Projected |
+| Grants (via fundacja) | 0 PLN Year 1 (base); 75K Year 2; 125K Year 3 | Aspirational |
+
+### Sensitivity
+
+- **If utilization ramps 20% slower**: Breakeven delays to Month 8-9. Additional ~30K PLN cash needed.
+- **If therapist retention fails (1 departure in Year 1)**: Revenue loss of ~60-80K PLN. Replacement takes 2-3 months.
+- **If grants never materialize**: Hybrid structure costs ~40K PLN more than LLC-only over 3 years. Manageable.
+- **If Alma enters the district**: Faster market education (positive) + price competition (negative). Differentiate on depth.
 
 ---
 
 ## 13. Team & Execution Requirements
 
-### Minimum Viable Team (Launch)
+### Founder Profile
+- Practicing SI therapist with university teaching credentials
+- Clinical expertise is the initial trust asset
+- Must balance clinical work (3-5 sessions/day) with management (2 hours/day)
+- Protected management time is non-negotiable — coordination, recruitment, partnerships
 
-| Role | Responsibility | Full-time? |
-|---|---|---|
-| **Founder / Product Lead** | Product strategy, community, partnerships, firm outreach | Yes |
-| **Full-stack Developer** | Build and maintain the platform (Next.js, PostgreSQL, verification pipeline) | Yes |
+### Critical Hires
 
-### Growth Team (Month 6+)
+| Priority | Role | Timeline | Risk if Delayed |
+|---|---|---|---|
+| 1 | Speech therapist | Day 1 | Cannot open |
+| 2 | Part-time admin/receptionist | Day 1 | Founder handles admin = burnout |
+| 3 | Psychologist | Month 2-3 | Limited service offering |
+| 4 | Part-time child psychiatrist | Month 3-4 | No diagnostic service |
+| 5 | Care coordinator (admin upgrade) | Month 4-6 | Coordination promise breaks |
 
-| Role | Responsibility | When |
-|---|---|---|
-| **Content / SEO specialist** | Firm profiles, comparison content, SEO optimization | Month 3-4 |
-| **Community manager** | Discord, Reddit, Twitter engagement, moderation | Month 4-6 |
-| **Designer** | UI polish, marketing assets, brand | Part-time / contract from launch |
-
-### Scale Team (Year 2+)
-
-Additional engineering (data pipeline, ML fraud detection, platform integrations), sales (firm badge enterprise), customer success, and operations hires as revenue justifies.
+### Organizational Risk
+**Therapist attrition is the #1 operational risk.** The center's value depends on specific therapist-child relationships AND cross-therapist coordination. A therapist departure disrupts both. Mitigation: competitive pay (7-7.5K PLN gross + revenue sharing + development budget), manageable caseloads (5 sessions/day, no therapist >30% of clients), career pathways.
 
 ---
 
 ## 14. What We Don't Know
 
-This section catalogs genuine uncertainties that this blueprint cannot resolve through analysis alone. They require real-world testing.
+### Untested Assumptions (Highest Risk)
 
-### High-Uncertainty Questions
+| # | What We Assume | Why It Matters | How to Test |
+|---|---|---|---|
+| A1 | Parents will shift therapy spend to a coordinated center | Foundation of the business model | Pre-launch: 25-30 parent conversations. Post-launch: first 3 months intake data |
+| A3 | Schools will pay for training partnerships | Year 2 revenue diversification | Year 1: 3-5 free kindergarten presentations. Gauge interest and willingness to pay |
+| A11 | Majority of clients enter as multi-modality | Determines coordination positioning and revenue per client | Track: single vs. multi-modality intake ratio from Month 1 |
+| A12 | Therapists will sustain coordination documentation | The differentiator AND the risk. Coordination that breaks down is worse than none. | Monitor: session note completion rate (target: 100%). If <85%, the model is failing |
+| A14 | Part-time psychiatrist (2 days/month) sufficient for diagnostic demand | Constrains diagnostic revenue | Track: diagnostic wait time. If >3 weeks, increase psychiatrist days |
 
-| Question | Why It Matters | How To Resolve |
-|---|---|---|
-| **Will traders actually submit evidence?** | The entire model depends on community data contribution. If submission rates are too low, scores are meaningless. | Beta test with 100 users. Measure submission rate. Iterate on incentives until contribution is sufficient. |
-| **Can screenshots be verified reliably enough?** | If fake evidence is easy to submit and hard to detect, score integrity collapses. | Build OCR pipeline and test against known-good and known-fake screenshots. Measure false positive/negative rates. |
-| **Will prop firms cooperate or attack?** | Cooperative firms generate badge revenue and better data. Hostile firms generate legal costs and data gaps. | Direct outreach to 10 firms. Expect a mix. Design for the hostile scenario (platform works without firm cooperation). |
-| **Is the scoring methodology accepted by the community?** | If traders don't trust the scores, they won't use the platform. | Publish methodology before launch. Collect feedback from beta community. Iterate publicly. |
-| **Can neutrality be maintained as revenue grows?** | If traders perceive PropVerify as compromised (biased by firm revenue), the entire value proposition collapses. | Structural separation between revenue and scoring. Published editorial independence policy. Community advisory board. Consider keeping firm-sourced revenue below 40% of total. |
+### Open Questions Requiring Professional Input
 
-### Things That Could Kill This
+1. Can the founder serve as kierownik podmiotu leczniczego, or must the psychiatrist? → Legal counsel + Mazowiecki Wojewoda
+2. Proassist audit logging capability → Vendor verification
+3. VAT treatment of B2B school training → Binding tax ruling from KIS
+4. Specific lease terms for medical use in target district → Lease review by healthcare lawyer
+5. Adequate insurance coverage for both entities → Insurance broker review
 
-1. **Cold start failure**: Not enough data to produce meaningful scores, leading to a product that looks empty and unreliable. Mitigation: seed aggressively, focus on 20 firms first, backtest with historical data.
+### Genuine Uncertainties
 
-2. **Legal attack**: A well-funded firm launches a prolonged legal campaign. Even if PropVerify wins, legal costs could be fatal for a startup. Mitigation: media liability insurance, retained counsel, transparent methodology, US corporate structure (Section 230).
-
-3. **Platform risk**: If prop firms are banned by regulators, PropVerify's market disappears. Mitigation: the scoring methodology and community could pivot to other financial verticals (forex brokers, crypto exchanges, trading educators).
-
-4. **Competitor with more resources**: A well-funded competitor launches a similar product. Mitigation: community data is the moat — first to critical mass of data wins. Move fast.
+- **Competitive response**: Will Alma or another funded competitor open a location in Bielany/Ursynow? Unknowable. Mitigation: build local relationships that create switching costs.
+- **Regulatory trajectory**: SI therapy may become state-regulated within 3-5 years. Direction: more regulation, not less. The center should exceed likely future standards.
+- **2026 PIP B2B reform**: Impact on the therapy sector's employment models is uncertain. The center's use of UoP for core staff is correct regardless.
+- **EU-US Data Privacy Framework stability**: Google Workspace and WhatsApp rely on DPF for legal data transfers. If invalidated (like Safe Harbor and Privacy Shield before it), the center may need to migrate to EU-only infrastructure.
 
 ---
 
 ## 15. The Ask
 
-### What's Needed to Execute
+### What Is Needed
 
-| Requirement | Purpose | Priority |
+1. **Capital**: 320,000-385,000 PLN. Sourced from personal savings (150K) + BGK microloan (60-100K) + early operating cash flow. No external equity sought.
+
+2. **Professional services engagement**:
+   - Healthcare lawyer (radca prawny): 2-5K PLN retainer for entity formation, podmiot leczniczy, lease review
+   - Accountant experienced with fundacja + sp. z o.o. hybrid: ~1,000-1,500 PLN/month
+   - RODO consultant: 3-6K PLN for DPIA
+   - Insurance broker: healthcare entities specialist
+
+3. **Key pre-launch decisions**:
+   - Location selection (Bielany vs. Ursynow) — requires neighborhood-level demand validation
+   - Lease negotiation (verify medical/therapy use permitted, building code classification)
+   - Psychiatrist identification (hardest to recruit; begin immediately)
+
+4. **Timeline commitment**: 6-7 months from formation decision to therapy services opening. 7-8 months to diagnostic services.
+
+### What Happens Next
+
+| Step | Action | Timeline |
 |---|---|---|
-| **2-person founding team** (product + engineering) | Build and launch MVP | Critical |
-| **$20K-$50K initial capital** | Legal setup, 3-6 months of infrastructure, initial content production | Critical |
-| **100 beta traders** willing to submit data and give feedback | Validate data contribution assumption, seed initial scores | Critical |
-| **5-10 prop firm contacts** willing to engage with verification program | Validate firm cooperation assumption, generate badge revenue | High |
-| **Legal counsel** experienced in platform liability (Section 230, GDPR) | Review ToS, privacy policy, and defamation protection strategy | High |
-
-### Decision Points
-
-This blueprint recommends proceeding to MVP build. The key assumptions to validate first:
-
-1. **Data contribution** (Assumption A1): Will traders submit evidence? → Testable in 4-6 weeks with a beta community
-2. **Score trust** (Assumption A2): Will the community accept the methodology? → Testable by publishing methodology and measuring reception
-3. **Willingness to pay** (Assumption A5): Will traders pay for premium intelligence? → Testable with a landing page and pricing experiment
-
-If these three assumptions validate, PropVerify has a clear path to a sustainable business in a market with acute, unmet demand.
+| 1 | Validate demand: 25-30 parent conversations in target district | Week 1-4 |
+| 2 | Engage healthcare lawyer | Week 1-2 |
+| 3 | Begin psychiatrist search | Week 1-4 |
+| 4 | Register sp. z o.o. | Week 2-3 |
+| 5 | Identify and negotiate lease | Week 3-8 |
+| 6 | Begin Facebook group engagement | Week 1 (immediately) |
 
 ---
 
-## Appendix A: Detailed Technical Architecture
+## Appendices
 
-See `outputs/phase-2-verification/phase-2-output.md` for full architecture diagrams, ADRs, data model, failure mode analysis, and infrastructure cost breakdown.
+### A. Full Phase Outputs
+- Phase 1: Vision & Problem Framing → `outputs/phase-1-vision/`
+- Phase 2: Design & Operations Planning → `outputs/phase-2-verification/`
+- Phase 3: Legal & Risk Assessment → `outputs/phase-3-legal/`
+- Phase 4: Growth & Adoption Strategy → `outputs/phase-4-growth/`
 
-## Appendix B: Regulatory Analysis Detail
+### B. Detailed Deliverables Index
 
-See `outputs/phase-3-legal/phase-3-output.md` for complete regulatory mapping across US/EU/UK, risk classification, token regulatory analysis, corporate structure options, and compliance roadmap.
+| Phase | Deliverable | Size | File |
+|---|---|---|---|
+| 1 | Problem & Value Proposition | 14KB | `phase-1-vision/deliverables/problem-and-value-prop.md` |
+| 1 | Domain Analysis | 37KB | `phase-1-vision/deliverables/domain-analysis.md` |
+| 1 | Market Sizing | 31KB | `phase-1-vision/deliverables/market-sizing.md` |
+| 1 | User Personas & Journeys | 53KB | `phase-1-vision/deliverables/user-personas.md` |
+| 1 | Feasibility Assessment | 35KB | `phase-1-vision/deliverables/feasibility-assessment.md` |
+| 2 | Operations Plan | 84KB | `phase-2-verification/deliverables/operations-plan.md` |
+| 2 | Financial Plan | 45KB | `phase-2-verification/deliverables/financial-plan.md` |
+| 2 | Technology Plan | 67KB | `phase-2-verification/deliverables/technology-plan.md` |
+| 2 | Domain Validation | 33KB | `phase-2-verification/deliverables/domain-validation.md` |
+| 2 | Monitoring Specs | 40KB | `phase-2-verification/deliverables/monitoring-specs.md` |
+| 2 | Security Assessment | 46KB | `phase-2-verification/deliverables/security-assessment.md` |
+| 2 | Incentive Design | 36KB | `phase-2-verification/deliverables/incentive-design.md` |
+| 3 | Legal Analysis | 109KB | `phase-3-legal/deliverables/legal-analysis.md` |
+| 3 | Security-Compliance Review | 48KB | `phase-3-legal/deliverables/security-compliance.md` |
+| 3 | Regulatory Precedents | 33KB | `phase-3-legal/deliverables/regulatory-precedents.md` |
+| 3 | Entity Financial Analysis | 41KB | `phase-3-legal/deliverables/entity-financial-analysis.md` |
+| 3 | Licensing Requirements | 49KB | `phase-3-legal/deliverables/licensing-requirements.md` |
+| 4 | GTM Strategy | 61KB | `phase-4-growth/deliverables/gtm-strategy.md` |
+| 4 | Onboarding Design | 52KB | `phase-4-growth/deliverables/onboarding-design.md` |
+| 4 | Channel Validation | 34KB | `phase-4-growth/deliverables/channel-validation.md` |
+| 4 | Engagement Mechanics | 36KB | `phase-4-growth/deliverables/engagement-mechanics.md` |
+| 4 | Growth Metrics | 44KB | `phase-4-growth/deliverables/growth-metrics.md` |
+| **Total** | **22 deliverables** | **~1.1 MB** | |
 
-## Appendix C: Competitive Deep-Dives
+### C. Debate Logs
+- Phase 1: 6 challenges → `phase-1-vision/debate-log.md`
+- Phase 2: 5 challenges → `phase-2-verification/debate-log.md`
+- Phase 3: 7 challenges + 3 post-challenge responses → `phase-3-legal/debate-log.md`
+- Phase 4: 6 challenges → `phase-4-growth/debate-log.md`
+- Live debate stream: `outputs/debate-stream.md`
 
-See `outputs/phase-1-vision/phase-1-output.md` Section 5 for detailed competitive analysis with 7 existing solutions assessed on specific dimensions.
+### D. Master Assumption Register
 
-## Appendix D: Financial Model Assumptions
+| # | Assumption | Risk | Phase | Status |
+|---|---|---|---|---|
+| A1 | Parents will shift spend to coordinated center | HIGH | 1 | Untested |
+| A2 | Coordination produces better retention | MEDIUM | 1 | Reframed as metric |
+| A3 | Schools will pay for training | HIGH | 1 | Untested |
+| A4 | Can recruit 3-5 specialists | MEDIUM | 1 | Untested |
+| A5 | Physical center is correct model | LOW | 1 | **Validated** |
+| A6 | NFZ contracts viable in 18 months | MEDIUM | 1 | Not pursuing |
+| A7 | Word-of-mouth sufficient for acquisition | MEDIUM | 1 | Programs designed (P4) |
+| A8a | Warsaw market large enough | LOW | 1 | **Validated** |
+| A8b | Demand in selected neighborhood | MEDIUM | 1 | Needs location validation |
+| A9 | Regulatory navigable in 6 months | MEDIUM | 1 | **Conditionally validated** (P3) |
+| A10 | B2B creates referral flywheel | HIGH | 1 | Year 2-3 investment |
+| A11 | Majority enter as multi-modality | HIGH | 2 | Untested |
+| A12 | Therapists sustain coordination docs | HIGH | 2 | Differentiator AND risk |
+| A13 | Hybrid entity worth complexity | MEDIUM | 2 | **Validated** (P3) — ~154K net benefit |
+| A14 | Part-time psychiatrist sufficient | MEDIUM | 3 | Needs demand monitoring |
+| A15 | Proassist meets regulatory requirements | MEDIUM | 3 | Needs vendor verification |
 
-| Assumption | Value | Basis |
-|---|---|---|
-| Organic traffic growth (Month 1-12) | 20-30% MoM | Comparable to early-stage SEO-driven sites in financial niche |
-| Registration rate (visitors → accounts) | 7-10% | Glassdoor/G2 benchmark for free registration |
-| Activation rate | 35-40% | Industry benchmark for freemium products |
-| Premium conversion | 3-5% | Conservative for high-stakes financial decisions |
-| Monthly churn (premium) | 5-8% | Financial product benchmark |
-| LTV multiplier | 10-18 months | Based on churn rate |
-| Firm badge close rate | 15-25% of contacted firms | Enterprise SaaS outbound benchmark |
-| Firm badge churn | 5-10% quarterly | High value if badge drives measurable CAC reduction |
+---
 
-## Appendix E: Glossary
-
-| Term | Definition |
-|---|---|
-| **Prop firm** | Proprietary trading firm that allocates capital to traders based on demonstrated skill |
-| **Challenge** | A paid evaluation period where traders must meet performance targets in a simulated account |
-| **Funded account** | An account with the firm's capital, allocated after passing a challenge |
-| **Profit split** | The division of trading profits between the trader and the firm (typically 70-90% to trader) |
-| **B-book** | A model where the firm takes the opposite side of the trader's trade rather than executing on a live market |
-| **A-book** | A model where the firm passes the trader's trade through to a real liquidity provider |
-| **Drawdown** | The maximum allowed loss from peak equity, used as a risk management rule |
-| **KYC** | Know Your Customer — identity verification required by financial regulations |
-| **SLAPP suit** | Strategic Lawsuit Against Public Participation — a frivolous lawsuit intended to silence criticism |
-| **Section 230** | US law providing immunity to platforms for user-generated content |
+*This blueprint was produced through a 5-phase multi-agent pipeline with 22 specialist deliverables, 24 structured challenges, and ~1.1 MB of analysis. Every major claim has been cross-validated by at least 2 independent agents. The debate logs document how each key decision was stress-tested.*

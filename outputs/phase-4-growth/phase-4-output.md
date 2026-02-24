@@ -1,326 +1,212 @@
-# Phase 4: Growth & Adoption Strategy — PropVerify
+# Phase 4 Output: Growth & Adoption Strategy
+
+**Project**: Therapy & Diagnosis Center for Children with Special Needs — Warsaw, Poland
+**Phase**: 4 of 5
+**Status**: Complete
 
 ---
 
-## 1. Target Audience Segments (Refined)
+## 1. Target Audience
 
-| Segment | Size Estimate | Behavior | Acquisition Priority | Why |
-|---|---|---|---|---|
-| **Research-first traders** (1-3 yr experience, burned before) | 800K-1.5M globally | Search before buying, 2-5 hours research per challenge purchase | **#1 — Beachhead** | Highest intent, most pain, most likely to contribute data |
-| **Active multi-challenge traders** | 200K-500K | Buy 5-10+ challenges/year, optimize for payout speed and reliability | **#2 — Power users** | High data contribution potential, premium conversion likely |
-| **Prop firm operators (legitimate)** | 200-500 firms | Seeking differentiation, willing to pay for credibility signals | **#3 — Revenue** | Badge revenue, profile claiming drives platform activity |
-| **Trading content creators** | 10K-50K | YouTube, Twitter/X, Discord — create content about prop firms | **#4 — Distribution** | Force multiplier — their content drives trader acquisition |
-| **Aspiring traders (beginners)** | 2-3M | Still learning, impressionable, low budget | **Deprioritize** | High volume but low conversion, low data quality, high support cost |
+### Segment A: "The Searcher" (Primary — Highest Priority)
+Parents of children 2-5 with suspected but undiagnosed ASD/ADHD. ~2,500-3,500 families in Warsaw metro actively seeking evaluation. Highest CAC tolerance (up to 1,500 PLN) due to diagnostic package value (1,500-2,500 PLN) + ongoing therapy LTV (20,000-30,000 PLN). Find information via Facebook groups, Google search, pediatrician referral. Trigger: pediatrician says "let's observe" for the third time; kindergarten flags concerns.
 
----
+### Segment B: "The Exhausted Coordinator"
+Parents of children 4-8 with existing diagnosis, managing 2-4 fragmented providers. ~4,000-6,000 families in Warsaw. Switch trigger: logistics breakdown, frustration after school meeting, word-of-mouth about "a place where therapists actually talk to each other." Lower CAC tolerance (500-800 PLN) — need nurturing, not selling.
 
-## 2. Channel Strategy
+### Segment C: "The First-Timer"
+Parents seeking single-modality SI or speech therapy for developmental concerns below diagnosis threshold. ~5,000-8,000 families. Entry point to the coordination funnel — ~20-30% discover broader needs during therapy. Search: "terapeuta SI Warszawa Bielany."
 
-| Channel | Audience Fit | CAC Estimate | Scalability | Priority | Timeline |
-|---|---|---|---|---|---|
-| **SEO — firm-specific keywords** | Research-first traders searching "[Firm] review" | $1-$3 (organic) | High (thousands of firm-specific keywords) | **#1** | Month 1+ (compounds over time) |
-| **Trading Discord/Telegram communities** | Active traders, multi-challenge buyers | $3-$8 (community manager time) | Medium (labor-intensive but high-trust) | **#2** | Month 1+ |
-| **Twitter/X trading community** | Content creators, active traders, influencers | $2-$5 (organic content) | Medium-High | **#3** | Month 1+ |
-| **YouTube (own channel + partnerships)** | Research-first traders, beginners | $5-$15 (production cost per acquisition) | High (evergreen content) | **#4** | Month 2+ |
-| **Reddit (r/proptrading, r/Forex, r/FuturesTrading)** | Research-first traders, skeptical experienced traders | $1-$4 (organic) | Medium (algorithmic, requires authentic engagement) | **#5** | Month 1+ |
-| **Paid search (Google Ads)** | High-intent traders searching for firm reviews | $8-$20 | High but expensive | **#6** | Month 6+ (when conversion data exists) |
-| **Affiliate program (PropVerify affiliates)** | Content creators | $15-$30 (per paid subscriber) | High | **#7** | Month 3+ |
-
-### Channel Deep-Dive: SEO (Top Priority)
-
-- **Why**: PropVerify's core use case IS search. Traders Google "[Firm Name] review" or "[Firm Name] payout proof" before buying. This is the highest-intent, lowest-cost acquisition channel.
-- **How**:
-  - Create an individual page for every prop firm (200-500 firms at launch), optimized for "[Firm Name] review," "[Firm Name] payout," "[Firm Name] legit"
-  - Each page is structured data (scores, tables, user reviews) — Google favors this in snippets
-  - Publish comparison pages: "FTMO vs Funded Next," "Best prop firms for futures," "Prop firms that actually pay"
-  - Publish educational content: "How to verify a prop firm," "Red flags in prop firm rules," "Prop firm payout guide"
-  - Target long-tail keywords with minimal competition — the prop firm SEO space is dominated by affiliate sites with poor content
-- **Metrics**: Organic traffic, keyword rankings, click-through rate from SERP, on-page conversion to signup
-- **Risks**: SEO takes 3-6 months to compound. Google algorithm changes could affect rankings. Affiliate sites with older domains have authority advantage.
-- **Budget**: $0 (organic effort) to $2K/month (freelance SEO content writer)
-
-### Channel Deep-Dive: Discord/Telegram Communities
-
-- **Why**: This is where traders actually discuss prop firms daily. Conversations in trading Discords are the #1 driver of firm selection. Being present and useful here builds trust at the source.
-- **How**:
-  - Join 20-30 major trading Discord servers (not as a promotional account — as a genuine contributor)
-  - When traders ask "is [Firm] legit?" or "has anyone been paid by [Firm]?", share PropVerify links as a data source
-  - Create a PropVerify Discord server as a home base for contributors and data discussions
-  - Build a Discord bot that can return PropVerify firm scores inline (`/propverify FTMO` → returns score summary)
-- **Metrics**: Discord server members, bot usage, referral traffic from Discord
-- **Risks**: Self-promotion in Discords is banned in many servers. Must add value first, link second. Getting banned from major servers would be damaging.
-- **Budget**: $0-$1K/month (community manager time)
+### Segment D: Schools & Kindergartens (B2B — Year 2)
+~180 kindergartens + ~120 primary schools in target districts. Budget: 15-30K PLN/year for external training. Not a launch channel. Sales cycle: 3-6 months.
 
 ---
 
-## 3. Onboarding & Activation Design (UX Designer)
+## 2. Channel Strategy Summary
+
+### Pre-Launch (Month -3 to 0) — Zero Cost
+
+| Channel | How | Expected Yield |
+|---|---|---|
+| Founder's network | Personal outreach to 50-100 contacts | 5-10 inquiries |
+| Facebook groups (organic) | 6-8 weeks of genuine expertise contribution, zero promotion | 5-8 inquiries by opening |
+| Pediatrician outreach | Visit 10-15 practices, leave factual one-page flyer | 2-4 families/month by Month 3 |
+| ZnanyLekarz profiles | Center + individual therapist profiles | Discovery channel; compounds with reviews |
+| Pre-launch workshop | Free workshop at local biblioteka/dom kultury (via fundacja) | 3-5 leads |
+
+### Launch (Month 0-3) — ~2,000-3,000 PLN/month
+
+| Channel | How | CAC |
+|---|---|---|
+| Google Ads | Targeted: "diagnoza ASD Warszawa," "terapia SI Bielany/Ursynow" | 300-600 PLN/client |
+| Google Business Profile | Complete profile, weekly posts, review response | 0 PLN |
+| Founding Families | 20 families at 15% discount for 3 months | ~300-450 PLN/family in foregone revenue |
+| SEO/Blog | 2 posts/month, service-specific landing pages | 0 PLN marginal |
+| Monthly workshops | Free Saturday morning workshops at center (via fundacja) | 30-60 PLN/lead |
+
+### Growth (Month 4-12) — ~3,000-4,500 PLN/month
+
+| Channel | How | Target |
+|---|---|---|
+| Polecam referrals | After 6+ sessions, coordinator mentions program | 25% of new intake by M6, 40% by M9 |
+| Content marketing | Sustained blog + social cadence | Compound SEO effect by M6 |
+| Kindergarten relationships | Free staff presentations, bridge to B2B | 1-2 families/month |
+| Instagram | Educational carousels, therapist tips, facility photos | Brand building (from M3-4) |
+| Community events | Quarterly parent gatherings, support circles (via fundacja) | Retention + referral |
+
+### Scale (Year 2+)
+
+| Channel | How |
+|---|---|
+| B2B school contracts | Leverage Year 1 kindergarten relationships |
+| ZnanyLekarz premium | Scale with 50+ reviews |
+| Expanded workshops | Workshop series as standalone revenue (via fundacja) |
+
+---
+
+## 3. Pre-Launch Pipeline Target
+
+**Goal**: 15-20 committed families + 30+ inquiries before Day 1.
+
+**Month -3**: Founder announces to network. Website goes live. Facebook group engagement begins. First 3-5 pediatrician visits. ZnanyLekarz setup.
+
+**Month -2**: Contact form active. Pipeline building. 10-12 pediatrician visits completed. First public workshop (via fundacja). Founding Families program announced.
+
+**Month -1**: Founding Families follow-up. 10-12 families committed with scheduled first appointments. Google Ads prepared. Facility photos taken.
+
+**Pre-launch marketing budget**: 900-1,800 PLN total.
+
+---
+
+## 4. Parent Onboarding Design
+
+### First-Timer Journey (Marta)
+1. Google search → website (above the fold: clear headline, 7-day wait time, phone + WhatsApp visible)
+2. Facebook group validation (searches for center name)
+3. Phone call / WhatsApp → coordinator listens, validates, offers free initial consultation for diagnostic families
+4. First visit within 7 days → warm reception, sensory-friendly space, coordinator collects history (no clipboard in waiting room)
+5. Clear next steps: diagnostic assessment explained, cost stated, appointment booked, printed summary given
+
+### Veteran Journey (Agnieszka)
+1. WhatsApp group recommendation from trusted parent
+2. Website → "How We Work" page (concrete coordination details, not marketing buzzwords)
+3. Phone call → coordinator answers specific questions directly, offers block scheduling
+4. Free introductory visit to meet therapists (Agnieszka comes alone first)
+5. 2-4 week transition period (parallel with existing providers)
+6. Month 1 progress report demonstrates coordination is real
 
 ### Activation Metric
+**3 sessions completed within 21 days of treatment plan start.** Target: 70% activation rate by Month 6.
 
-**Activated user** = A user who has:
-1. Created an account, AND
-2. Searched for at least 2 firms AND viewed their score pages, OR
-3. Submitted at least 1 review or payout report
+### "Aha Moment"
+First cross-therapist progress note (Week 3-4) — when the parent reads that one therapist's observation changed another therapist's approach. This is when coordination becomes lived experience.
 
-This defines a user who has experienced the core value (accessing prop firm intelligence).
-
-### Onboarding Flow
-
-```
-[Landing Page]
-     │
-     │  "Search any prop firm"
-     │  [Search bar — no signup required]
-     │
-     ▼
-[Firm Score Page] ← This is the "moment of magic"
-     │
-     │  Shows: Score, payout data, reviews, rule summary
-     │  Free users see: overall score + 3 recent reviews
-     │  Gated: detailed data, trends, comparisons, alerts
-     │
-     │  CTA: "Sign up free to see full data"
-     │        "Compare with similar firms"
-     │
-     ▼
-[Signup] (email + password, or Google/Discord OAuth)
-     │
-     │  No credit card required
-     │  Immediately unlock: full firm profiles, comparison tool
-     │
-     ▼
-[Post-Signup Prompt]
-     │
-     │  "Have you traded with a prop firm before?"
-     │     → Yes: "Share your experience — help other traders"
-     │            [Quick review submission form]
-     │     → No:  "Here's how PropVerify helps you choose"
-     │            [Guided tour of search + comparison]
-     │
-     ▼
-[Activated User — in core product loop]
-```
-
-### Key UX Principles
-
-1. **No signup wall for browsing.** Firm score pages are public and SEO-indexed. Users see value before signing up.
-2. **Signup gates depth, not access.** Free users see the score. Signed-up users see the breakdown. Premium users see trends, alerts, and raw data.
-3. **Contribution is prompted, not required.** After signup, prompt for a review if they have experience. Don't block anything behind contribution.
-4. **Mobile-first.** Traders browse Discord on mobile → click a PropVerify link → land on firm page. This flow must work perfectly on a phone.
-
-### Wireframe: Firm Score Page (Key Screen)
-
-```
-┌─────────────────────────────────────────┐
-│  PropVerify          [Search] [Login]   │
-├─────────────────────────────────────────┤
-│                                         │
-│  FTMO                    ┌───────────┐  │
-│  propverify.com/firm/ftmo│  SCORE    │  │
-│                          │   82/100  │  │
-│  ✓ PropVerify Verified   │  ▲ +3 90d │  │
-│  Est. 2015 · Prague, CZ  └───────────┘  │
-│                                         │
-├─────────────────────────────────────────┤
-│  Payout      Rule       Community       │
-│  Reliability Clarity    Sentiment       │
-│  ████░ 88   ███░░ 72   ████░ 81        │
-│                                         │
-│  Longevity   Transparency  Value        │
-│  █████ 94   ████░ 78     ███░░ 70      │
-│                                         │
-├─────────────────────────────────────────┤
-│  📊 340 verified payouts reported       │
-│  ⏱  Avg payout time: 8 days            │
-│  📋 Last rule change: 47 days ago       │
-│                                         │
-├─────────────────────────────────────────┤
-│  RECENT REVIEWS                         │
-│  ┌─────────────────────────────────┐    │
-│  │ ★★★★☆  "Paid within 10 days,   │    │
-│  │ rules are strict but fair"      │    │
-│  │ — verified trader · 12 days ago │    │
-│  │ 📎 evidence attached            │    │
-│  └─────────────────────────────────┘    │
-│  ┌─────────────────────────────────┐    │
-│  │ ★★★☆☆  "Consistency rule tripped│    │
-│  │ me up — wish it was clearer"    │    │
-│  │ — verified trader · 23 days ago │    │
-│  └─────────────────────────────────┘    │
-│                                         │
-│  [See all 287 reviews →] 🔒 Sign up    │
-│                                         │
-├─────────────────────────────────────────┤
-│  COMPARE: FTMO vs Funded Next vs ...    │
-│  [Compare firms →] 🔒 Sign up          │
-│                                         │
-├─────────────────────────────────────────┤
-│  RULE SUMMARY                           │
-│  Challenge fee: $499 (100K account)     │
-│  Profit split: 80/20                    │
-│  Max drawdown: 10% / 5% daily           │
-│  Min trading days: 4                    │
-│  [Full rule breakdown →]                │
-│                                         │
-│  ⚠ Last rule change: "Consistency      │
-│  requirement added on [date]"           │
-│                                         │
-├─────────────────────────────────────────┤
-│  [Submit Your Review] [Report a Payout] │
-└─────────────────────────────────────────┘
-```
+### Consent Form Sequencing
+5 required forms sequenced across 3 touchpoints to avoid overwhelming:
+- **Pre-visit (digital, emailed)**: Health data processing + cross-therapist sharing
+- **On-site (first visit)**: WhatsApp opt-in + custody verification
+- **Deferred (when relevant)**: School data sharing + marketing
 
 ---
 
-## 4. Trust-Building Roadmap
+## 5. Retention & Engagement Mechanics
 
-| Phase | Trust Signal | Implementation | Impact |
+### Polecam Referral Program (Refined)
+- Referring family: 1 free session (triggered after referred family's first paid session)
+- New family: 10% off first month
+- **When to mention**: First quarterly progress review (Month 3 of therapy) — not at intake
+- Cap: 4 referral credits per family per year
+- Target: >25% organic referral by Month 6, >40% by Month 9
+
+### Founding Families Program
+- 20 families, 15% off for 3 months, priority scheduling, quarterly dinners
+- Recruitment via: pre-launch open house (8-12 families), pediatrician network (5-8), founder's network (4-6), Facebook groups (3-5)
+- Google review ask at Week 6 (in person, from coordinator, only if genuine)
+- Transition communication at Month 3: clear, no surprise
+
+### Retention Incentives
+- Tenure recognition (6/12/18/24 month milestones)
+- Package pricing: monthly commitment at 5% off, multi-modality bundle at 8% off
+- Graduation protocol for families completing therapy
+
+### No-Show Prevention
+- 48h + 24h reminder cadence (WhatsApp/SMS)
+- 24-hour cancellation window; 50% late fee; 100% no-show fee with first-time waiver
+- Chronic no-show protocol: understand root cause before applying penalties
+
+### Seasonal Retention (Summer)
+- "Summer intensive" option: 2-week daily blocks
+- Proactive May scheduling: coordinator contacts all families about summer plans
+- Home activity sheets for families pausing
+- August re-engagement: coordinator contacts every paused family in late August
+
+---
+
+## 6. Trust-Building Roadmap
+
+| Phase | Trust Signals |
+|---|---|
+| **Pre-launch** | Pricing transparency on website. Facility photos (real, not stock). Founder credentials featured. Factual, unhyped tone. |
+| **Month 0-3** | First 10-15 Google reviews (4.5+ average). Responsive communication (<4h). Well-run workshops. Smooth first-visit experience. |
+| **Month 4-6** | First progress reports (the "moment of magic"). Case conference transparency. Referral program activating. Workshop attendance growing. |
+| **Month 7-12** | 40%+ organic referral. 30-50 Google reviews. 3-5 referring pediatricians. Professional community standing. |
+
+---
+
+## 7. Growth Metrics Framework (AARRR)
+
+| Stage | Key Metric | Target | Data Source |
 |---|---|---|---|
-| **Pre-launch** | Published scoring methodology (open, auditable) | Blog post / docs page explaining exactly how scores are calculated | Establishes intellectual credibility. Invites community feedback. |
-| **Pre-launch** | Seed data from known outcomes (backtested) | Score firms that have collapsed (MyForexFunds, etc.) to show the scoring system would have flagged them | "If PropVerify existed in 2023, traders would have seen MFF's declining score months before collapse" — powerful proof point |
-| **Launch** | Community-driven data with transparent verification | Show verification status on every review. Distinguish "verified with evidence" from "unverified" | Users understand data quality. Trust is earned per-review, not claimed globally. |
-| **Month 1-3** | First firm verification badges | Partner with 5-10 firms willing to be early "PropVerify Verified" participants | Social proof from firms cooperating signals legitimacy |
-| **Month 3-6** | Track record of accuracy | Document cases where PropVerify scores predicted firm issues before they became public | Predictive accuracy is the ultimate trust signal |
-| **Month 6-12** | Community governance advisory | Invite top contributors to a scoring methodology advisory committee | Community ownership builds loyalty and trust |
-| **Year 2+** | Third-party audit of scoring methodology | Commission an independent audit of the scoring algorithm and data handling | Institutional credibility for firm partnerships and regulatory conversations |
-
----
-
-## 5. Community Strategy
-
-### Community Flywheel
-
-```
-Trader has bad experience with a firm
-         │
-         ▼
-Searches for reviews → Finds PropVerify
-         │
-         ▼
-Reads score page → Gets value → Signs up
-         │
-         ▼
-Submits their own review/evidence → Earns reputation
-         │
-         ▼
-Becomes trusted contributor → Gains verification powers
-         │
-         ▼
-Tells other traders about PropVerify (organic word-of-mouth)
-         │
-         ▼
-More data → Better scores → More searchers find value
-         │
-         └──────────→ (Loop repeats)
-```
-
-### Platform Selection
-
-| Platform | Purpose | Priority |
-|---|---|---|
-| **PropVerify.com** | Primary product — firm scores, reviews, comparisons | Core |
-| **Discord server** | Community hub for contributors, discussions, early feedback | High |
-| **Twitter/X** | Public-facing content, firm score updates, industry commentary | High |
-| **Reddit** | Organic engagement in existing trading communities | Medium |
-| **YouTube** | Long-form content, firm deep-dives, educational content | Medium |
-| **Email newsletter** | Weekly digest of score changes, new reviews, industry news | Medium |
-
-### Community Moderation Approach
-
-- **Principle**: Moderate for fraud, not opinion. Negative reviews are protected as long as they're honest.
-- **Automated**: Spam detection, duplicate submission detection, profanity filter
-- **Community**: High-reputation users can flag suspicious content for review
-- **Staff**: All flagged content reviewed within 48 hours. All firm dispute claims reviewed within 72 hours.
-- **Transparency**: Moderation decisions are documented. Removed content shows reason for removal. Firms cannot pay to remove reviews.
-- **Crisis playbook**: If a firm sends a legal threat, responds with documented methodology and legal basis. If a moderation decision generates community backlash, respond publicly with reasoning.
-
----
-
-## 6. Go-to-Market Sequence
-
-| Phase | Duration | Activities | Goals | Budget |
-|---|---|---|---|---|
-| **Pre-launch** | 6-8 weeks | Build MVP with 50 firm profiles using public data. Publish scoring methodology. Backtest against known firm failures. Seed Discord community with 50-100 beta users from trading communities. | 50 firm profiles, scoring methodology published, 100 beta users, initial data submissions | $0-$500 |
-| **Soft launch** | Weeks 8-12 | Launch publicly with beta label. Focus on SEO (publish all firm pages). Engage in 10-20 Discord communities. Post on Reddit and Twitter. Collect feedback aggressively. | 1,000 registered users, 200 reviews submitted, 20 firm pages with meaningful data | $500-$1,500 |
-| **Public launch** | Month 3-4 | Remove beta label. Launch firm verification badge program. Publish first "PropVerify Prop Firm Report" (quarterly industry analysis). Reach out to 5 mid-tier trading YouTubers for honest reviews of PropVerify. | 5,000 registered users, 10 firms with verification badges, press/content coverage | $2,000-$5,000 |
-| **Growth phase** | Month 4-12 | Scale SEO content (comparison pages, guides). Launch premium subscription. Launch affiliate program for PropVerify. Build Discord bot for trading communities. Begin targeted YouTube ad experiments. | 20,000-50,000 registered users, 500-2,000 paid subscribers, 20-50 verified firms | $3,000-$10,000/mo |
-| **Scale** | Year 2 | Expand to additional prop firm markets (crypto, futures). International expansion. Launch API for partners. Consider paid acquisition at scale. | 100,000+ users, 5,000+ paid subscribers, industry-standard reference | $10,000-$30,000/mo |
-
----
-
-## 7. Referral & Engagement Mechanics (Incentive Designer)
-
-### Referral Program Design
-
-- **Mechanic**: Registered users get a referral link. When a referred user signs up AND submits their first verified review, the referrer gets 1 month of Premium free.
-- **Why "review required"**: Prevents spam referrals. Ensures referred users contribute data. Aligns referral incentive with platform health.
-- **Gaming analysis**: Could users create fake accounts and submit minimal reviews? → Minimum review quality threshold (100+ characters, at least one rating dimension). Evidence-backed reviews earn the referrer 2 months instead of 1.
-- **Scaling**: At scale, may shift to "refer 3 active users → lifetime Premium." This creates brand ambassadors.
-
-### Engagement Loops
-
-| Loop | Trigger | Action | Reward | Frequency |
-|---|---|---|---|---|
-| **Score alert** | Firm score changes >5 points | User receives email/push notification | Information value (know before others) | As needed (weekly for volatile firms) |
-| **New review on watched firm** | User follows a firm | User receives notification | Stay informed | As posted |
-| **Monthly digest** | 1st of month | Email with top score changes, new firms rated, industry news | Information value + community connection | Monthly |
-| **Contribution prompt** | User views firm they've traded with but hasn't reviewed | Contextual prompt: "You viewed [Firm] 3 times. Have you traded with them?" | Reputation points + helping the community | Max 1x per firm per user |
-
----
-
-## 8. Growth Metrics Framework (Data Analyst)
-
-### AARRR Metrics
-
-| Stage | Metric | Definition | Benchmark | Target (Month 6) | Target (Month 12) |
-|---|---|---|---|---|---|
-| **Awareness** | Monthly unique visitors | Unique visitors to propverify.com | — | 30,000 | 100,000 |
-| **Acquisition** | Registration rate | Visitors who create an account / total visitors | 5-10% (review sites) | 7% | 10% |
-| **Activation** | Activation rate | Registered users who search 2+ firms OR submit 1 review within 7 days | 30-40% (freemium) | 35% | 40% |
-| **Retention** | M1 retention | Users active (any visit) 30 days after signup | 20-30% (review sites) | 25% | 30% |
-| **Revenue** | Premium conversion rate | Activated users who subscribe to Premium | 3-5% (freemium) | 3% | 5% |
-| **Referral** | Viral coefficient | Average referrals per user × conversion rate | 0.1-0.3 (typical) | 0.15 | 0.25 |
+| **Awareness** | Weekly inquiry volume | 5+/week from M1, 10+/week from M6 | Inquiry log |
+| **Acquisition** | Inquiry-to-booking rate | >60% | Inquiry log |
+| **Acquisition** | Lead response time | <2 hours | Inquiry log |
+| **Activation** | 3 sessions in 21 days | 70% by M6 | Proassist |
+| **Retention** | Session continuity rate | >90% (excl. summer) | Proassist |
+| **Retention** | 90-day retention | >75% | Proassist cohorts |
+| **Revenue** | Multi-service rate | >40% of families | Proassist |
+| **Revenue** | ARPU | >750 PLN/month | Proassist invoicing |
+| **Referral** | Organic referral rate | >40% by Month 9 | Inquiry log |
+| **Referral** | NPS | >60 | Quarterly survey |
 
 ### Leading Indicators
+- Weekly inquiry volume predicts next month's new clients (6-8 week lead time)
+- No-show rate predicts churn (4-6 week lead time)
+- Lead response time predicts inquiry-to-booking conversion (immediate)
 
-| Indicator | What It Predicts | How to Measure |
-|---|---|---|
-| Reviews submitted per week | Future score quality and SEO content density | Database count |
-| Firm profile page views per session | Activation likelihood | Analytics |
-| Discord server growth rate | Community flywheel health | Discord metrics |
-| "[Firm] review" search ranking position | Future organic traffic | SEO tool (Ahrefs/SEMrush) |
-| Firm badge inquiry rate | Future B2B revenue | CRM tracking |
+### Top 3 Experiments (Priority 1)
 
-### Experiment Backlog
-
-| # | Hypothesis | Method | Sample | Duration | Primary Metric | Decision |
-|---|---|---|---|---|---|---|
-| 1 | Showing "X traders used PropVerify this week" on firm pages increases signup rate by 15%+ | A/B test | 5,000 visitors per variant | 2 weeks | Registration rate | If >10% lift, ship permanently |
-| 2 | Requiring email-only signup (no password) increases registration by 20%+ vs. email+password | A/B test | 3,000 visitors per variant | 2 weeks | Registration rate | If >15% lift, ship. Monitor activation. |
-| 3 | Sending a "firm score changed" email to users who viewed a firm drives >10% click-through | Email experiment | 1,000 recipients | 1 send | CTR + return visit rate | If >8% CTR, build automated system |
-| 4 | Discord bot queries drive more referred signups than direct Discord links | Channel comparison | 30 days of data | 30 days | Referral signups by source | Invest in higher-performing channel |
-| 5 | Premium trial (7-day free) vs. gated feature (locked comparison table) as conversion trigger | A/B test | 2,000 activated users per variant | 4 weeks | Premium conversion rate | Ship higher-converting approach |
+1. **Same-day lead response** (M1): Does responding within 1 hour increase booking rate by 15pp? Cost: 0 PLN. Results: 4 weeks.
+2. **Free 15-min phone consultation** (M1): Does an immediate brief consultation increase booking rate? Cost: therapist time. Results: 8 weeks.
+3. **Block scheduling for multi-service families** (M2): Does same-day double scheduling improve retention? Cost: scheduling effort. Results: 12 weeks.
 
 ---
 
-## 9. Marketing Compliance (Legal Advisor)
+## 8. Marketing Budget
 
-### What PropVerify CAN Say
-- "Data-driven prop firm ratings based on community-verified evidence"
-- "See payout data before you buy a challenge"
-- "340 verified payout reports for [Firm]"
-- "Compare prop firms side by side"
+| Period | Monthly Budget | Key Spend |
+|---|---|---|
+| Month -3 to -1 | 300-600 PLN | Website, printed materials, workshop venue |
+| Month 0-3 | 2,000-3,000 PLN | Google Ads (1,000-2,000), ZnanyLekarz (200-400), content, events |
+| Month 4-6 | 3,000-4,000 PLN | Google Ads (2,000-3,000), workshops, content, community events |
+| Month 7-12 | 4,000-4,500 PLN | Google Ads (3,000-4,000), Instagram, B2B prep, expanded events |
+| **Year 1 Total** | **~53,500 PLN** | **~7-8% of projected revenue** |
 
-### What PropVerify CANNOT Say
-- "We guarantee this firm will pay you" (no guarantees about third-party behavior)
-- "This firm is a scam" (defamation risk — present data, let users draw conclusions)
-- "Invest in PropVerify" or "earn money with PropVerify" (securities/investment language)
-- "The only reliable source" (unsubstantiated superiority claims without evidence)
+**Minimum viable budget**: Near-zero (founder's time + Facebook groups + pediatrician visits). Delays breakeven by 1-2 months but doesn't prevent viability.
 
-### Required Disclosures on Marketing Materials
-- Affiliate relationships (if any) clearly marked
-- "Scores based on community-submitted data. PropVerify does not guarantee accuracy."
-- "Not financial advice. Do your own research."
+---
+
+## 9. B2B School Channel (Year 2 Preview)
+
+**Not a launch channel.** The Year 1 kindergarten relationship-building (free staff presentations, phone consultations) creates the pipeline for Year 2 B2B contracts.
+
+| Service | Price | Format |
+|---|---|---|
+| Staff training: ASD/ADHD in the classroom | 2,000-4,000 PLN/session | 3-hour on-site workshop |
+| Ongoing teacher consultation | 4,000-8,000 PLN/year | Quarterly sessions + email |
+| Student screening | 3,000-5,000 PLN/school | Observation-based |
+| Parent information evening | 1,500-2,500 PLN | 90-min at school |
+
+Target: 3-5 active school contracts by end of Year 2.
 
 ---
 
@@ -328,8 +214,27 @@ More data → Better scores → More searchers find value
 
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
-| SEO competition from established affiliate sites | High | Medium | Better content quality + structured data advantage. Affiliate sites have a conflict-of-interest vulnerability PropVerify can highlight. |
-| Prop firms refuse to engage (no badge revenue) | Medium | Medium | PropVerify works without firm cooperation. Community data is the foundation. Firm badges are upside, not dependency. |
-| Cold start problem (not enough data for scores to be meaningful) | High | High | Seed with historical data. Focus on 20-30 top firms first. Recruit 100 beta contributors before public launch. |
-| Trader fatigue (too many "review" sites already) | Medium | Medium | Differentiate through verification and neutrality. Don't look like another affiliate blog. |
-| Community management at scale becomes expensive | Medium | Low | Build moderation tooling early. Invest in community-based moderation (reputation system). |
+| Slow demand ramp (M1-3) | Medium | HIGH | Pre-launch validation; increase Google Ads if inquiries <5/week |
+| Paid dependency (no organic flywheel) | Medium | HIGH | Cap ads at 4,000 PLN/month; treat low referral rate as product problem |
+| Negative reviews with low count | Medium | HIGH | Accumulate 10-15 reviews in first 3 months via Founding Families |
+| Summer churn (July-August) | HIGH | Medium | Proactive May planning; summer intensives; August re-engagement |
+| Facebook group ban | LOW | VERY HIGH | Zero promotional content. Expertise only. Never violate this rule. |
+| Competitor response (Alma enters district) | Medium | Medium | Differentiate on depth + coordination vs. scale. Hyper-local relationships. |
+
+---
+
+## 11. Cross-Phase Alignment: Fundacja as Community/Growth Arm
+
+**Key Phase 4 insight**: The fundacja's community activities (workshops, support groups, educational events) recommended by the Growth Lead and Incentive Designer ARE the same activities the Phase 3 Domain Expert recommended for building the fundacja's grant track record.
+
+**Decision**: All free community/educational activities run through the fundacja. Revenue-generating services through the sp. z o.o. This creates:
+- Marketing ROI (lead generation, brand building)
+- Community retention (parent bonds, support networks)
+- Grant eligibility (documented activity for PFRON/municipal applications)
+- Tax efficiency (fundacja activities exempt from CIT)
+
+This is the most elegant resolution of the hybrid entity question across all phases.
+
+---
+
+*Phase 4 consolidated by the Orchestrator. All deliverables cross-validated through structured challenge round. See `debate-log.md` for full challenge and resolution record.*
