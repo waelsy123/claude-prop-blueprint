@@ -41,7 +41,7 @@ Start the file with a header when beginning the pipeline.
 1. Read `docs/project-brief.md` to understand the project concept
 2. Read `workflows/agent-phase-map.md` to know which agents to spawn per phase
 3. Read each phase workflow file in `workflows/phase-*.md` to understand deliverables and quality criteria
-4. Create a team using TeamCreate with team_name `"blueprint"` and description `"Multi-agent blueprint generation for PropVerify"`
+4. Create a team using TeamCreate with team_name `"blueprint"` and description `"Multi-agent blueprint generation"`
 5. Create a master task for each phase using TaskCreate
 
 ---

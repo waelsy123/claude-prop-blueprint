@@ -53,7 +53,7 @@ If the system involves tokens, points, or novel financial incentives, conduct sp
 ### Step 3: Industry-Specific Legal Context (Domain Expert)
 
 **Domain Expert tasks:**
-- Provide precedents from prop firm industry regulatory actions
+- Provide precedents from industry-specific regulatory actions
 - Identify jurisdictions with favorable or hostile regulatory environments for this model
 - Assess the regulatory trajectory of the industry (tightening or loosening)
 - Flag industry practices that have attracted regulatory scrutiny

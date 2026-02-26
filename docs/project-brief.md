@@ -1,46 +1,46 @@
-Project Brief
-Concept Name
+# Project Brief
 
-PropVerify
-(working name — could evolve)
+## Concept Name
 
-One-Line Description
+[Your project/product name]
 
-A neutral trust and intelligence platform that verifies funded trader achievements and rates prop firms using data-driven transparency.
+## One-Line Description
 
-Problem Statement
+[One sentence describing what this product does and for whom.]
 
-The funded prop firm industry has exploded, with hundreds to thousands of firms offering trading challenges and funded accounts. However:
+## Problem Statement
 
-Many firms are undercapitalized or short-lived
+[Describe the problem your product solves. Be specific about:]
 
-Rule structures are complex and misleading
+- Who experiences this problem?
+- How are they currently dealing with it?
+- Why are existing solutions inadequate?
+- What is the cost of the problem remaining unsolved (financial, time, trust, etc.)?
 
-Reviews are often affiliate-driven or fake
+## Target Audience
 
-Traders struggle to verify which firms actually pay
+[Who are your primary users? Describe 2-3 segments:]
 
-There is no trusted, neutral source of truth
+- Segment 1: [Description, size estimate, key need]
+- Segment 2: [Description, size estimate, key need]
+- Segment 3: [Description, size estimate, key need]
 
-Today, traders rely on:
+## Initial Product Idea
 
-Biased “Top 10” affiliate blogs
+[Describe your solution concept. What does it do? How does it work at a high level? What makes it different from what exists today?]
 
-Trustpilot reviews (often manipulated)
+## Business Model Intuition
 
-Discord/Telegram rumors
+[How might this make money? List any initial thoughts on revenue streams, pricing, or monetization — even if rough.]
 
-YouTube influencers
+## Open Questions
 
-There is no structured, verified database of:
+[List anything you're unsure about or want the agents to specifically investigate:]
 
-Which firms are legitimate
+- [Question 1]
+- [Question 2]
+- [Question 3]
 
-Which traders have actually passed
+## Additional Context
 
-Which payouts are real
-
-This creates high financial risk and information asymmetry.
-
-
-we want a solution product that is simple to build but unique and can bring value in and income in the same concept of in gold rush sell shovels don't be the miner
+[Any other relevant information: market trends, competitive landscape, regulatory considerations, technical constraints, personal expertise in the domain, etc.]
